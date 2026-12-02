@@ -20,15 +20,29 @@ export function ResourceHeader() {
   const { offer } = useOffer();
   const closeMenu = () => setMenuOpen(false);
   const closeDrawer = () => setDrawer(null);
-  function openCart(nextPlannerSlugs: string[] = []) {
-    const validSlugs = [...new Set(nextPlannerSlugs.filter((slug) => Boolean(getPlanner(slug)) && (slug === "daily-job-search-planner" || slug === "14-day-job-search-sprint")))].slice(0, 2);
-    setPlannerSlugs(validSlugs);
+  function validPlannerSlugs(nextPlannerSlugs: string[]) {
+    return [...new Set(nextPlannerSlugs.filter((slug) => Boolean(getPlanner(slug)) && (slug === "daily-job-search-planner" || slug === "14-day-job-search-sprint")))].slice(0, 2);
+  }
+  function openCart(nextPlannerSlugs?: string[]) {
+    if (nextPlannerSlugs) setPlannerSlugs(validPlannerSlugs(nextPlannerSlugs));
     setDrawer("cart");
   }
+  function syncPlannerSlugs(nextPlannerSlugs: string[]) {
+    setPlannerSlugs(validPlannerSlugs(nextPlannerSlugs));
+    window.dispatchEvent(new CustomEvent("careerpilot:cart-planners-change", { detail: { plannerSlugs: nextPlannerSlugs } }));
+  }
   useEffect(() => {
-    const onCartOpen = (event: Event) => openCart((event as CustomEvent<{ plannerSlugs?: string[] }>).detail?.plannerSlugs || []);
+    const onCartOpen = (event: Event) => {
+      const plannerSlugs = (event as CustomEvent<{ plannerSlugs?: string[] }>).detail?.plannerSlugs;
+      openCart(Array.isArray(plannerSlugs) ? plannerSlugs : undefined);
+    };
+    const onPlannerChange = (event: Event) => {
+      const plannerSlugs = (event as CustomEvent<{ plannerSlugs?: string[] }>).detail?.plannerSlugs;
+      if (Array.isArray(plannerSlugs)) setPlannerSlugs(validPlannerSlugs(plannerSlugs));
+    };
     window.addEventListener("careerpilot:open-cart", onCartOpen);
-    return () => window.removeEventListener("careerpilot:open-cart", onCartOpen);
+    window.addEventListener("careerpilot:cart-planners-change", onPlannerChange);
+    return () => { window.removeEventListener("careerpilot:open-cart", onCartOpen); window.removeEventListener("careerpilot:cart-planners-change", onPlannerChange); };
   }, []);
   const searchItems = [
     { title: "CareerPilot Bundle", description: "Six connected job-search resources", href: "/bundle" },
@@ -57,7 +71,7 @@ export function ResourceHeader() {
         <button className="nav-mobile-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         {menuOpen ? <div className="nav-mobile-panel" id="site-mobile-menu"><nav aria-label="Mobile navigation"><Link href="/" onClick={closeMenu}>Home</Link><Link href="/bundle" onClick={closeMenu}>The bundle</Link><Link href="/planners" onClick={closeMenu}>Planners</Link><Link href="/job-fit-check" onClick={closeMenu}>Resume Match</Link><Link href="/blog" onClick={closeMenu}>Guides</Link><Link href="/free-ai-job-search-prompts" onClick={closeMenu}>Free prompts</Link><Link href="/about" onClick={closeMenu}>About</Link><Link className="buy-button" href="/bundle" onClick={closeMenu}>Get the bundle</Link></nav></div> : null}
       </header>
-      {drawer ? <div className="site-drawer-overlay" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && closeDrawer()}>{drawer === "search" ? <aside className="site-drawer" role="dialog" aria-modal="true" aria-label="Search CareerPilot"><header><h2>Search CareerPilot</h2><button type="button" aria-label="Close" onClick={closeDrawer}>×</button></header><div className="search-drawer"><label><SearchIcon /><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search resources" /></label><p>Popular</p><div>{searchItems.map((item) => <Link key={item.href} href={item.href} onClick={closeDrawer}><b>{item.title}</b><span>{item.description}</span></Link>)}</div></div></aside> : <CartDrawer offer={offer} plannerSlugs={plannerSlugs} onClose={closeDrawer} onChange={setPlannerSlugs} />}</div> : null}
+      {drawer ? <div className="site-drawer-overlay" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && closeDrawer()}>{drawer === "search" ? <aside className="site-drawer" role="dialog" aria-modal="true" aria-label="Search CareerPilot"><header><h2>Search CareerPilot</h2><button type="button" aria-label="Close" onClick={closeDrawer}>×</button></header><div className="search-drawer"><label><SearchIcon /><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search resources" /></label><p>Popular</p><div>{searchItems.map((item) => <Link key={item.href} href={item.href} onClick={closeDrawer}><b>{item.title}</b><span>{item.description}</span></Link>)}</div></div></aside> : <CartDrawer offer={offer} plannerSlugs={plannerSlugs} onClose={closeDrawer} onChange={syncPlannerSlugs} />}</div> : null}
     </>
   );
 }

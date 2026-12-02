@@ -18,7 +18,7 @@ export default function PurchaseButton(props: PurchaseButtonProps) {
       track("checkout_clicked", { placement: trackedPlacement });
       track("offer_clicked_after_lead");
     }
-    window.dispatchEvent(new CustomEvent("careerpilot:open-cart", { detail: { plannerSlugs: [] } }));
+    window.dispatchEvent(new CustomEvent("careerpilot:open-cart"));
   }
 
   return <button type="button" className={className || `buy-button ${compact ? "compact" : ""} ${light ? "light" : ""}`} aria-label={ariaLabel} onClick={openCart}>{children || (label ? `${label} — ₹${offer.currentPrice}` : `Get it now — ₹${offer.currentPrice}`)}</button>;
