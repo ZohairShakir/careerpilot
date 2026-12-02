@@ -38,12 +38,6 @@ const faqs = [
   ["What if it is not right for me?", "You can request a refund within 7 days of your purchase. Email support with your Razorpay payment ID and purchase email."],
 ] as const;
 
-const benefits = [
-  "Choose roles and tailor applications",
-  "Finish one tailored application in 75 minutes",
-  "Plan, track and follow up for 30 days",
-] as const;
-
 const trustAvatars = [
   ["/assets/testimonial-sarah-v2.webp", ""],
   ["/assets/testimonial-alex-v2.webp", ""],
@@ -118,7 +112,6 @@ export default function BundlePage() {
         <h1>The AI Job Search<br />6-in-1 Bundle</h1>
         <BundleOffer />
         <p className="bundle-hook">Turn a vague job search into a repeatable application system: choose better-fit roles, tailor your resume to each job, and know what to do next for 30 days.</p>
-        <ul className="bundle-benefits">{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
         <p className="bundle-cta-note">One-time payment · Download links on screen + by email after payment · Request a refund within 7 days</p>
         <div className="bundle-social-proof" aria-label="100+ students trust CareerPilot">
