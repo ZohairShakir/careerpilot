@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { track } from "./analytics";
 import { priceTier } from "../lib/offer-config";
@@ -11,7 +10,6 @@ export type PurchaseButtonProps = { compact?: boolean; light?: boolean; label?: 
 export default function PurchaseButton(props: PurchaseButtonProps) {
   const { compact, light, label, source, placement, className, ariaLabel, children } = props;
   const { offer } = useOffer();
-  const router = useRouter();
 
   function openCart() {
     const trackedPlacement = placement || source || (compact ? "header" : light ? "purchase_section" : "hero");
@@ -20,7 +18,7 @@ export default function PurchaseButton(props: PurchaseButtonProps) {
       track("checkout_clicked", { placement: trackedPlacement });
       track("offer_clicked_after_lead");
     }
-    router.push(`/cart?placement=${encodeURIComponent(trackedPlacement)}${source ? `&source=${encodeURIComponent(source)}` : ""}`);
+    window.dispatchEvent(new CustomEvent("careerpilot:open-cart", { detail: { plannerSlugs: [] } }));
   }
 
   return <button type="button" className={className || `buy-button ${compact ? "compact" : ""} ${light ? "light" : ""}`} aria-label={ariaLabel} onClick={openCart}>{children || (label ? `${label} — ₹${offer.currentPrice}` : `Get it now — ₹${offer.currentPrice}`)}</button>;

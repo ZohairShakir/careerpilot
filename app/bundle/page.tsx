@@ -51,12 +51,12 @@ const trustAvatars = [
 ] as const;
 
 const inside = [
-  ["The AI Job Search Blueprint", "67 pages and 50 AI prompts for non-tech professionals, from knowing your value and finding the right job to building your resume and LinkedIn."],
-  ["Quick Start Application guide", "Follow it step by step to finish one tailored, properly optimized application in about 75 minutes."],
-  ["30-Day Implementation Plan", "A day-by-day routine, usually 45 to 90 minutes a day, that turns the toolkit into a repeatable system."],
-  ["AI-Ready Resume Template", "An editable, ATS-friendly Word template, with a PDF reference version."],
-  ["Job Search Checklist", "Tick each box before and during every application so nothing gets missed."],
-  ["Job Application Tracker", "Log every application and follow-up, and see what is working."],
+  ["The AI Job Search Blueprint", "Choose a clearer target role, understand your value, and use practical prompts to move from ideas to applications."],
+  ["Quick Start Application guide", "Turn one job description into a tailored, properly optimized application in about 75 minutes."],
+  ["30-Day Implementation Plan", "Know what to do each day, keep momentum, and build a repeatable search routine instead of applying at random."],
+  ["AI-Ready Resume Template", "Start from an editable ATS-friendly structure and make your experience easier for recruiters to scan."],
+  ["Job Search Checklist", "Catch the small application and follow-up details that are easy to miss when you are moving quickly."],
+  ["Job Application Tracker", "See every application, next action, and follow-up in one place so your search stays organized."],
 ] as const;
 
 const steps = [
@@ -138,7 +138,7 @@ export default function BundlePage() {
 
     <section className="bundle-more-for-you" aria-label="More CareerPilot planners"><div className="bundle-shell">
       <header><h2>Planners to ace your search</h2></header>
-      <BundlePlannerUpsell planners={planners.slice(0, 2)} />
+      <BundlePlannerUpsell planners={planners.slice(0, 2).map((planner) => ({ ...planner, cover: planner.slug === "daily-job-search-planner" ? "/assets/planners/daily-job-search-planner-yellow.png" : "/assets/planners/14-day-job-search-sprint-yellow.png" }))} />
     </div></section>
 
     <div className="bundle-after-upsell-testimonials bundle-shell"><BundleReviews /></div>
@@ -164,7 +164,7 @@ export default function BundlePage() {
     </section>
 
     <section className="bundle-close" aria-label="Get the bundle"><div className="bundle-shell">
-      <div><h2>Apply with a system,<br />not a guess.</h2><p>Six resources. One-time payment. Instant download, with a 7-day refund if it is not right for you.</p></div>
+      <div><p className="bundle-close-eyebrow">Ready when you are</p><h2>Apply with a system,<br />not a guess.</h2><p>Six resources. One-time payment. Instant download, with a 7-day refund if it is not right for you.</p></div>
       <PurchaseButton label="Get instant access" placement="bundle_close" />
     </div></section>
 

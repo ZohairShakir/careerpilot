@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useOffer } from "./offer-provider";
+import CartDrawer from "./cart/cart-drawer";
+import { getPlanner } from "../lib/planners";
 
 export function Brand() {
   return <Link className="wordmark" href="/" aria-label="CareerPilot home"><span className="mark" aria-hidden="true">✦</span>career pilot</Link>;
@@ -13,10 +15,21 @@ export function ResourceHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"learn" | "shop" | null>(null);
   const [drawer, setDrawer] = useState<"search" | "cart" | null>(null);
+  const [plannerSlugs, setPlannerSlugs] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const { offer } = useOffer();
   const closeMenu = () => setMenuOpen(false);
   const closeDrawer = () => setDrawer(null);
+  function openCart(nextPlannerSlugs: string[] = []) {
+    const validSlugs = [...new Set(nextPlannerSlugs.filter((slug) => Boolean(getPlanner(slug)) && (slug === "daily-job-search-planner" || slug === "14-day-job-search-sprint")))].slice(0, 2);
+    setPlannerSlugs(validSlugs);
+    setDrawer("cart");
+  }
+  useEffect(() => {
+    const onCartOpen = (event: Event) => openCart((event as CustomEvent<{ plannerSlugs?: string[] }>).detail?.plannerSlugs || []);
+    window.addEventListener("careerpilot:open-cart", onCartOpen);
+    return () => window.removeEventListener("careerpilot:open-cart", onCartOpen);
+  }, []);
   const searchItems = [
     { title: "CareerPilot Bundle", description: "Six connected job-search resources", href: "/bundle" },
     { title: "Career planners", description: "Five focused printable planners", href: "/planners" },
@@ -40,11 +53,11 @@ export function ResourceHeader() {
           <div className={`nav-explore ${openMenu === "learn" ? "is-open" : ""}`} onMouseEnter={() => setOpenMenu("learn")} onMouseLeave={() => setOpenMenu(null)}><button type="button" aria-expanded={openMenu === "learn"} onClick={() => setOpenMenu((menu) => menu === "learn" ? null : "learn")}>Learn <ChevronIcon /></button><div className="nav-dropdown nav-learning-menu"><Link href="/job-fit-check" onClick={() => setOpenMenu(null)}><b>Resume Match</b><small>See how your resume fits a role</small></Link><Link href="/blog" onClick={() => setOpenMenu(null)}><b>Guides</b><small>Practical job-search advice</small></Link><Link href="/free-ai-job-search-prompts" onClick={() => setOpenMenu(null)}><b>Free prompts</b><small>Start building momentum</small></Link></div></div>
           <Link href="/about">About</Link>
         </nav>
-        <div className="nav-actions"><button type="button" className="nav-icon-button" aria-label="Search CareerPilot" onClick={() => setDrawer("search")}><SearchIcon /></button><button type="button" className="nav-icon-button" aria-label="Open cart" onClick={() => setDrawer("cart")}><BagIcon /></button></div>
+        <div className="nav-actions"><button type="button" className="nav-icon-button" aria-label="Search CareerPilot" onClick={() => setDrawer("search")}><SearchIcon /></button><button type="button" className="nav-icon-button" aria-label="Open cart" onClick={() => openCart()}><BagIcon /></button></div>
         <button className="nav-mobile-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         {menuOpen ? <div className="nav-mobile-panel" id="site-mobile-menu"><nav aria-label="Mobile navigation"><Link href="/" onClick={closeMenu}>Home</Link><Link href="/bundle" onClick={closeMenu}>The bundle</Link><Link href="/planners" onClick={closeMenu}>Planners</Link><Link href="/job-fit-check" onClick={closeMenu}>Resume Match</Link><Link href="/blog" onClick={closeMenu}>Guides</Link><Link href="/free-ai-job-search-prompts" onClick={closeMenu}>Free prompts</Link><Link href="/about" onClick={closeMenu}>About</Link><Link className="buy-button" href="/bundle" onClick={closeMenu}>Get the bundle</Link></nav></div> : null}
       </header>
-      {drawer ? <div className="site-drawer-overlay" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && closeDrawer()}><aside className="site-drawer" role="dialog" aria-modal="true" aria-label={drawer === "search" ? "Search CareerPilot" : "Your cart"}><header><h2>{drawer === "search" ? "Search CareerPilot" : "Your cart"}</h2><button type="button" aria-label="Close" onClick={closeDrawer}>×</button></header>{drawer === "search" ? <div className="search-drawer"><label><SearchIcon /><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search resources" /></label><p>Popular</p><div>{searchItems.map((item) => <Link key={item.href} href={item.href} onClick={closeDrawer}><b>{item.title}</b><span>{item.description}</span></Link>)}</div></div> : <div className="nav-cart-drawer"><article><Image src="/assets/careerpilot-bundle-gallery.png" alt="CareerPilot AI Job Search Bundle" width={1254} height={1254} /><div><h3>CareerPilot AI Job Search Bundle</h3><p>6 digital resources</p><b><del>₹{offer.regularPrice}</del> ₹{offer.currentPrice}</b></div></article><div className="nav-cart-total"><span>Subtotal</span><strong>₹{offer.currentPrice}</strong></div><Link className="buy-button" href="/cart" onClick={closeDrawer}>View cart</Link><p>Secure Razorpay payment · Instant email delivery</p></div>}</aside></div> : null}
+      {drawer ? <div className="site-drawer-overlay" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && closeDrawer()}>{drawer === "search" ? <aside className="site-drawer" role="dialog" aria-modal="true" aria-label="Search CareerPilot"><header><h2>Search CareerPilot</h2><button type="button" aria-label="Close" onClick={closeDrawer}>×</button></header><div className="search-drawer"><label><SearchIcon /><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search resources" /></label><p>Popular</p><div>{searchItems.map((item) => <Link key={item.href} href={item.href} onClick={closeDrawer}><b>{item.title}</b><span>{item.description}</span></Link>)}</div></div></aside> : <CartDrawer offer={offer} plannerSlugs={plannerSlugs} onClose={closeDrawer} onChange={setPlannerSlugs} />}</div> : null}
     </>
   );
 }
