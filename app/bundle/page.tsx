@@ -117,10 +117,10 @@ export default function BundlePage() {
         <div className="bundle-product-rating" aria-label="Five-star visual marker for a practical six-resource system"><span aria-hidden="true">★★★★★</span><small>Practical six-resource system</small></div>
         <h1>The AI Job Search<br />6-in-1 Bundle</h1>
         <BundleOffer />
-        <p className="bundle-hook">Know which roles to go for, tailor every application with AI, and stay consistent for 30 days.</p>
+        <p className="bundle-hook">Turn a vague job search into a repeatable application system: choose better-fit roles, tailor your resume to each job, and know what to do next for 30 days.</p>
         <ul className="bundle-benefits">{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
-        <p className="bundle-cta-note">One-time payment · Download immediately · 7-day refund</p>
+        <p className="bundle-cta-note">One-time payment · Download links after Razorpay verification · 7-day refund window</p>
         <div className="bundle-social-proof" aria-label="100+ students trust CareerPilot">
           <span className="bundle-social-avatars" aria-hidden="true">
             {trustAvatars.map(([src], index) => <Image key={src} src={src} alt="" width={30} height={30} style={{ zIndex: trustAvatars.length - index }} />)}
@@ -129,8 +129,8 @@ export default function BundlePage() {
         </div>
         <ul className="bundle-trust" aria-label="Purchase assurances">
           <li><ShieldIcon /><span><b>Secure payment</b><small>Powered by Razorpay</small></span></li>
-          <li><RefundIcon /><span><b>7-day refund</b><small>Email us within 7 days</small></span></li>
-          <li><DownloadIcon /><span><b>Instant access</b><small>Download + email links</small></span></li>
+          <li><RefundIcon /><span><b>7-day refund</b><small>Request by email within 7 days</small></span></li>
+          <li><DownloadIcon /><span><b>Instant access</b><small>Links appear after payment</small></span></li>
         </ul>
         <BundleVideos />
       </div>
