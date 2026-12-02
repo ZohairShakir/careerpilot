@@ -16,6 +16,7 @@ export function ResourceHeader() {
   const [openMenu, setOpenMenu] = useState<"learn" | "shop" | null>(null);
   const [drawer, setDrawer] = useState<"search" | "cart" | null>(null);
   const [plannerSlugs, setPlannerSlugs] = useState<string[]>([]);
+  const [cartHasBundle, setCartHasBundle] = useState(false);
   const [query, setQuery] = useState("");
   const { offer } = useOffer();
   const closeMenu = () => setMenuOpen(false);
@@ -24,10 +25,12 @@ export function ResourceHeader() {
     return [...new Set(nextPlannerSlugs.filter((slug) => Boolean(getPlanner(slug)) && (slug === "daily-job-search-planner" || slug === "14-day-job-search-sprint")))].slice(0, 2);
   }
   function openCart(nextPlannerSlugs?: string[]) {
+    setCartHasBundle(true);
     if (nextPlannerSlugs) setPlannerSlugs(validPlannerSlugs(nextPlannerSlugs));
     setDrawer("cart");
   }
   function syncPlannerSlugs(nextPlannerSlugs: string[]) {
+    setCartHasBundle(true);
     setPlannerSlugs(validPlannerSlugs(nextPlannerSlugs));
     window.dispatchEvent(new CustomEvent("careerpilot:cart-planners-change", { detail: { plannerSlugs: nextPlannerSlugs } }));
   }
@@ -38,7 +41,7 @@ export function ResourceHeader() {
     };
     const onPlannerChange = (event: Event) => {
       const plannerSlugs = (event as CustomEvent<{ plannerSlugs?: string[] }>).detail?.plannerSlugs;
-      if (Array.isArray(plannerSlugs)) setPlannerSlugs(validPlannerSlugs(plannerSlugs));
+      if (Array.isArray(plannerSlugs)) { setCartHasBundle(true); setPlannerSlugs(validPlannerSlugs(plannerSlugs)); }
     };
     window.addEventListener("careerpilot:open-cart", onCartOpen);
     window.addEventListener("careerpilot:cart-planners-change", onPlannerChange);
@@ -51,6 +54,7 @@ export function ResourceHeader() {
     { title: "Job-search guides", description: "Practical career guidance", href: "/blog" },
     { title: "Free AI prompts", description: "Start with ten useful prompts", href: "/free-ai-job-search-prompts" },
   ].filter((item) => item.title.toLowerCase().includes(query.toLowerCase()) || item.description.toLowerCase().includes(query.toLowerCase()));
+  const cartCount = cartHasBundle ? 1 + plannerSlugs.length : 0;
   return (
     <>
       <div className="announcement-bar" role="status" aria-label={`CareerPilot AI Job Search Bundle — ₹${offer.currentPrice} one-time`}>
@@ -67,7 +71,7 @@ export function ResourceHeader() {
           <div className={`nav-explore ${openMenu === "learn" ? "is-open" : ""}`} onMouseEnter={() => setOpenMenu("learn")} onMouseLeave={() => setOpenMenu(null)}><button type="button" aria-expanded={openMenu === "learn"} onClick={() => setOpenMenu((menu) => menu === "learn" ? null : "learn")}>Learn <ChevronIcon /></button><div className="nav-dropdown nav-learning-menu"><Link href="/job-fit-check" onClick={() => setOpenMenu(null)}><b>Resume Match</b><small>See how your resume fits a role</small></Link><Link href="/blog" onClick={() => setOpenMenu(null)}><b>Guides</b><small>Practical job-search advice</small></Link><Link href="/free-ai-job-search-prompts" onClick={() => setOpenMenu(null)}><b>Free prompts</b><small>Start building momentum</small></Link></div></div>
           <Link href="/about">About</Link>
         </nav>
-        <div className="nav-actions"><button type="button" className="nav-icon-button" aria-label="Search CareerPilot" onClick={() => setDrawer("search")}><SearchIcon /></button><button type="button" className="nav-icon-button" aria-label="Open cart" onClick={() => openCart()}><BagIcon /></button></div>
+        <div className="nav-actions"><button type="button" className="nav-icon-button" aria-label="Search CareerPilot" onClick={() => setDrawer("search")}><SearchIcon /></button><button type="button" className="nav-icon-button nav-cart-button" aria-label={`Open cart${cartCount ? ` (${cartCount} items)` : ""}`} onClick={() => openCart()}><BagIcon />{cartCount ? <span className="nav-cart-badge" aria-hidden="true">{cartCount}</span> : null}</button></div>
         <button className="nav-mobile-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         {menuOpen ? <div className="nav-mobile-panel" id="site-mobile-menu"><nav aria-label="Mobile navigation"><Link href="/" onClick={closeMenu}>Home</Link><Link href="/bundle" onClick={closeMenu}>The bundle</Link><Link href="/planners" onClick={closeMenu}>Planners</Link><Link href="/job-fit-check" onClick={closeMenu}>Resume Match</Link><Link href="/blog" onClick={closeMenu}>Guides</Link><Link href="/free-ai-job-search-prompts" onClick={closeMenu}>Free prompts</Link><Link href="/about" onClick={closeMenu}>About</Link><Link className="buy-button" href="/bundle" onClick={closeMenu}>Get the bundle</Link></nav></div> : null}
       </header>
