@@ -38,6 +38,27 @@ const faqs = [
   ["What if it is not right for me?", "You can request a refund within 7 days of your purchase. Email support with your Razorpay payment ID and purchase email."],
 ] as const;
 
+const benefits = [
+  "50 ready-to-use AI prompts to find the right role, fix your resume and tailor every application",
+  "Finish your first properly optimized application in about 75 minutes with the Quick Start guide",
+  "A day-by-day 30-day plan, plus a checklist, a tracker and an editable resume template",
+] as const;
+
+const inside = [
+  ["The AI Job Search Blueprint", "67 pages and 50 AI prompts for non-tech professionals, from knowing your value and finding the right job to building your resume and LinkedIn."],
+  ["Quick Start Application guide", "Follow it step by step to finish one tailored, properly optimized application in about 75 minutes."],
+  ["30-Day Implementation Plan", "A day-by-day routine, usually 45 to 90 minutes a day, that turns the toolkit into a repeatable system."],
+  ["AI-Ready Resume Template", "An editable, ATS-friendly Word template, with a PDF reference version."],
+  ["Job Search Checklist", "Tick each box before and during every application so nothing gets missed."],
+  ["Job Application Tracker", "Log every application and follow-up, and see what is working."],
+] as const;
+
+const steps = [
+  ["Get instant access", "Pay securely with Razorpay and download your files right away."],
+  ["Do the 75-minute Quick Start", "Finish one properly tailored application in a single sitting."],
+  ["Run the 30-day plan", "One clear job each day, until your search runs on its own."],
+] as const;
+
 function structuredDataFor(price: number) {
   const url = "https://careerpilot.store/bundle";
   return {
@@ -87,22 +108,48 @@ export default function BundlePage() {
       <BundleGallery />
       <div className="bundle-summary">
         <p className="bundle-breadcrumb"><Link href="/">Home</Link><span>/</span>CareerPilot Bundle</p>
+        <p className="bundle-eyebrow">For freshers, career switchers and non-tech professionals</p>
         <h1>The AI Job Search<br />6-in-1 Bundle</h1>
+        <p className="bundle-hook">Know which roles to go for, tailor every application with AI, and stay consistent for 30 days.</p>
+        <ul className="bundle-benefits">{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
         <BundleOffer />
-        <p className="bundle-description">Your practical system for choosing roles, tailoring applications, and staying consistent through the search.</p>
-        <PurchaseButton className="bundle-primary-cta" label="Get the bundle" placement="bundle_product" />
+        <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
+        <p className="bundle-cta-note">One-time payment · Download immediately · 7-day refund</p>
+        <ul className="bundle-trust" aria-label="Purchase assurances">
+          <li><ShieldIcon /><span><b>Secure payment</b><small>Powered by Razorpay</small></span></li>
+          <li><RefundIcon /><span><b>7-day refund</b><small>Email us within 7 days</small></span></li>
+          <li><DownloadIcon /><span><b>Instant access</b><small>Download + email links</small></span></li>
+        </ul>
         <BundleReviews />
-        <div className="bundle-assurances">
-          <Image src="/assets/careerpilot-checkout-assurances-strip.jpg" alt="Secure Razorpay payment, a 7-day refund promise, and instant email delivery." width={2450} height={1120} sizes="(max-width: 640px) calc(100vw - 40px), 500px" />
-        </div>
         <BundleVideos />
       </div>
+    </section>
+
+    <section className="bundle-included" aria-labelledby="bundle-inside-title">
+      <div className="bundle-shell">
+        <header>
+          <h2 id="bundle-inside-title">Everything<br />inside</h2>
+          <p>Six connected resources that work together, so you always know the next step.</p>
+        </header>
+        <ol>{inside.map(([title, text], index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+      </div>
+    </section>
+
+    <section className="bundle-steps bundle-shell" aria-labelledby="bundle-steps-title">
+      <header><p>How it works</p><h2 id="bundle-steps-title">From download to your<br />first application today</h2></header>
+      <ol>{steps.map(([title, text], index) => <li key={title}><span aria-hidden="true">{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
     </section>
 
     <section className="bundle-faq bundle-shell" id="faq">
       <header><p>CareerPilot answers</p><h2>Frequently asked<br />questions</h2></header>
       <div>{faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
     </section>
+
+    <section className="bundle-close" aria-label="Get the bundle"><div className="bundle-shell">
+      <div><h2>Apply with a system,<br />not a guess.</h2><p>Six resources. One-time payment. Instant download, with a 7-day refund if it is not right for you.</p></div>
+      <PurchaseButton label="Get instant access" placement="bundle_close" />
+    </div></section>
+
     <section className="bundle-more-for-you" aria-label="More CareerPilot planners"><div className="bundle-shell">
       <header><h2>You may also like</h2></header>
       <div className="bundle-planner-rail">{planners.slice(0, 4).map((planner) => <Link className="bundle-planner-card" href={`/planners/${planner.slug}`} key={planner.slug}><span className="bundle-planner-image"><Image src={planner.cover} alt="" fill sizes="(max-width: 640px) 70vw, 25vw" /></span><h3>{planner.title}</h3><small>₹{planner.price}</small></Link>)}</div>
@@ -111,3 +158,7 @@ export default function BundlePage() {
     <BundleStickyBar />
   </main>;
 }
+
+function ShieldIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.6 7 9 4.2-1.4 7-4.8 7-9V6z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>; }
+function RefundIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1" /><path d="M17.8 3.5v3.7h-3.7M6.2 20.5v-3.7h3.7" /></svg>; }
+function DownloadIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10" /><path d="m7.5 10.5 4.5 4.5 4.5-4.5" /><path d="M5 19h14" /></svg>; }
