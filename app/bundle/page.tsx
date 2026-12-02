@@ -4,6 +4,7 @@ import BundleGallery from "./bundle-gallery";
 import BundleOffer from "./bundle-offer";
 import { BundleReviews, BundleVideos } from "./bundle-proof";
 import BundleStickyBar from "./bundle-sticky-bar";
+import BundlePlannerUpsell from "./bundle-planner-upsell";
 import PurchaseButton from "../purchase-button";
 import { ResourceFooter, ResourceHeader } from "../site-chrome";
 import { initialDisplayOfferStatus } from "../../lib/launch-offer";
@@ -38,9 +39,15 @@ const faqs = [
 ] as const;
 
 const benefits = [
-  "50 prompts to choose roles, improve your resume and tailor applications",
-  "Build one tailored application in about 75 minutes",
-  "30-day plan, checklist, tracker and editable resume template",
+  "Choose roles and tailor applications",
+  "Finish one tailored application in 75 minutes",
+  "Plan, track and follow up for 30 days",
+] as const;
+
+const trustAvatars = [
+  ["/assets/testimonial-sarah-v2.webp", ""],
+  ["/assets/testimonial-alex-v2.webp", ""],
+  ["/assets/testimonial-david-v2.webp", ""],
 ] as const;
 
 const inside = [
@@ -114,7 +121,12 @@ export default function BundlePage() {
         <ul className="bundle-benefits">{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
         <p className="bundle-cta-note">One-time payment · Download immediately · 7-day refund</p>
-        <p className="bundle-social-proof">Built for students, freshers, and early-career job seekers</p>
+        <div className="bundle-social-proof" aria-label="100+ students trust CareerPilot">
+          <span className="bundle-social-avatars" aria-hidden="true">
+            {trustAvatars.map(([src], index) => <Image key={src} src={src} alt="" width={30} height={30} style={{ zIndex: trustAvatars.length - index }} />)}
+          </span>
+          <span>100+ students trust CareerPilot</span>
+        </div>
         <ul className="bundle-trust" aria-label="Purchase assurances">
           <li><ShieldIcon /><span><b>Secure payment</b><small>Powered by Razorpay</small></span></li>
           <li><RefundIcon /><span><b>7-day refund</b><small>Email us within 7 days</small></span></li>
@@ -126,7 +138,7 @@ export default function BundlePage() {
 
     <section className="bundle-more-for-you" aria-label="More CareerPilot planners"><div className="bundle-shell">
       <header><h2>Planners to ace your search</h2></header>
-      <div className="bundle-planner-rail">{planners.slice(0, 2).map((planner) => <a className="bundle-planner-card" href={`/planners/${planner.slug}`} key={planner.slug}><span className="bundle-planner-image"><Image src={planner.cover} alt="" fill sizes="132px" /></span><span className="bundle-planner-copy"><h3>{planner.title}</h3><small>₹{planner.price}</small></span><span className="bundle-planner-add" aria-hidden="true">+</span></a>)}</div>
+      <BundlePlannerUpsell planners={planners.slice(0, 2)} />
     </div></section>
 
     <div className="bundle-after-upsell-testimonials bundle-shell"><BundleReviews /></div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState, type TouchEvent } from "react";
 
 type GalleryItem = { src: string; alt: string; width: number; height: number; label: string; fit: "cover" | "contain" };
 
@@ -66,9 +66,20 @@ const gallery: readonly GalleryItem[] = [
 
 export default function BundleGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
   const active = gallery[activeIndex];
+  const showPrevious = () => setActiveIndex((index) => (index - 1 + gallery.length) % gallery.length);
+  const showNext = () => setActiveIndex((index) => (index + 1) % gallery.length);
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => { touchStartX.current = event.changedTouches[0]?.clientX ?? null; };
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) return;
+    const distance = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(distance) < 40) return;
+    if (distance < 0) showNext(); else showPrevious();
+  };
 
-  return <section className="bundle-gallery" aria-label="CareerPilot bundle previews">
+  return <section className="bundle-gallery" aria-label="CareerPilot bundle previews" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
     <div className={`bundle-gallery-main ${active.fit === "contain" ? "is-contain" : ""}`}>
       <Image key={active.src} src={active.src} alt={active.alt} width={active.width} height={active.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 48vw, 650px" priority={activeIndex === 0} />
       <div className="bundle-gallery-pagination" role="tablist" aria-label="Choose a product preview">

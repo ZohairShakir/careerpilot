@@ -1,9 +1,10 @@
 import crypto from "node:crypto";
 import type { PriceTier } from "./offer-config";
+import type { ProductId } from "./downloads";
 
 export const RECEIPT_COOKIE = "careerpilot_purchase";
 type DeliveryStatus = "sent" | "processing";
-type Receipt = { paymentId: string; orderId: string; amount: number; priceTier?: PriceTier; deliveryStatus?: DeliveryStatus; expiresAt: number };
+type Receipt = { paymentId: string; orderId: string; amount: number; priceTier?: PriceTier; downloadProducts?: ProductId[]; deliveryStatus?: DeliveryStatus; expiresAt: number };
 function secret() {
   if (!process.env.DOWNLOAD_SIGNING_SECRET) throw new Error("Download signing is not configured");
   return process.env.DOWNLOAD_SIGNING_SECRET;

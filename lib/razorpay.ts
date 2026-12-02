@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { offerParameters, offerRpc, type Reservation } from "./launch-offer";
 import { supabaseRequest } from "./supabase";
 import { OFFER_CONFIG, launchEnabled, type PriceTier } from "./offer-config";
+import { buildCheckoutItems, parseCheckoutItems } from "./checkout-cart";
 
 const API = "https://api.razorpay.com/v1";
 function credentials() {
@@ -13,17 +14,21 @@ function authHeader() {
   const { keyId, keySecret } = credentials();
   return `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString("base64")}`;
 }
-export async function createOrder(name: string, email: string, sessionId: string | null, attribution: Record<string,string>, flashActive = false) {
+export async function createOrder(name: string, email: string, sessionId: string | null, attribution: Record<string,string>, flashActive = false, plannerSlugs: string[] = []) {
   const commonParameters = { ...offerParameters(), p_name: name, p_email: email, p_session_id: sessionId, p_attribution: attribution };
+  const bundlePrice = launchEnabled() && flashActive ? OFFER_CONFIG.FLASH_PRICE : OFFER_CONFIG.POST_LAUNCH_PRICE;
+  const items = buildCheckoutItems(bundlePrice, plannerSlugs);
+  const total = items.reduce((sum, item) => sum + item.price, 0);
+  const cartParameters = items.length > 1 ? { p_launch_amount: total * 100, p_regular_amount: total * 100 } : {};
   const reservation = launchEnabled() && flashActive
-    ? await offerRpc<Reservation>("reserve_timed_offer_order", { ...commonParameters, p_flash_active: true, p_flash_amount: OFFER_CONFIG.FLASH_PRICE * 100 })
-    : await offerRpc<Reservation>("reserve_launch_order", commonParameters);
+    ? await offerRpc<Reservation>("reserve_timed_offer_order", { ...commonParameters, p_flash_active: true, p_flash_amount: total * 100 })
+    : await offerRpc<Reservation>("reserve_launch_order", { ...commonParameters, ...cartParameters });
   let created = false;
   try {
     const response = await fetch(`${API}/orders`, {
       method: "POST", headers: { Authorization: authHeader(), "Content-Type": "application/json" },
       body: JSON.stringify({ amount: reservation.amount, currency: "INR", receipt: `cp_${reservation.id.replaceAll("-", "").slice(0,24)}`,
-        notes: { name, email, product: "career-pilot-bundle", reservation_id: reservation.id, campaign: reservation.campaign, price_tier: reservation.price_tier,
+        notes: { name, email, product: "career-pilot-bundle", items: JSON.stringify(items), reservation_id: reservation.id, campaign: reservation.campaign, price_tier: reservation.price_tier,
           utm_source: attribution.source, utm_medium: attribution.medium, utm_campaign: attribution.campaign, utm_content: attribution.content } }), cache: "no-store",
     });
     if (!response.ok) throw new Error("Could not create Razorpay order");
@@ -31,7 +36,7 @@ export async function createOrder(name: string, email: string, sessionId: string
     created = true;
     if (order.amount !== reservation.amount || order.currency !== "INR") throw new Error("Unexpected Razorpay order amount");
     await offerRpc("bind_launch_order", { p_reservation_id: reservation.id, p_order_id: order.id });
-    return { ...order, priceTier: reservation.price_tier, expiresAt: reservation.expires_at };
+    return { ...order, priceTier: reservation.price_tier, expiresAt: reservation.expires_at, items };
   } catch (error) {
     if (!created) await supabaseRequest(`launch_reservations?id=eq.${reservation.id}&captured_payment_id=is.null`, { method: "PATCH", body: JSON.stringify({ released_at: new Date().toISOString() }) }).catch(() => {});
     throw error;
@@ -56,8 +61,9 @@ export async function capturedPayment(paymentId: string, expectedOrderId?: strin
   const notes = order.notes;
   if (order.amount !== payment.amount || order.currency !== payment.currency || notes?.product !== "career-pilot-bundle") return null;
   const tier = notes.price_tier;
+  const items = parseCheckoutItems(notes.items) || buildCheckoutItems(payment.amount / 100);
   return { amount: payment.amount, currency: payment.currency, orderId: payment.order_id, name: notes.name || null, email: notes.email || payment.email || null,
-    priceTier: (tier === "flash_100" || tier === "launch_149" || tier === "regular_299" || tier === "fixed_49" ? tier : "legacy") as PriceTier, reservationId: notes.reservation_id || null };
+    priceTier: (tier === "flash_100" || tier === "launch_149" || tier === "regular_299" || tier === "fixed_49" ? tier : "legacy") as PriceTier, reservationId: notes.reservation_id || null, items };
 }
 export function verifyWebhook(rawBody: string, signature: string) {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;

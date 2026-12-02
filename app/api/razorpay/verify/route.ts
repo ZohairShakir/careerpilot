@@ -3,6 +3,7 @@ import { offerRpc } from "../../../../lib/launch-offer";
 import { deliverVerifiedPurchase } from "../../../../lib/purchase-delivery";
 import { capturedPayment, verifyPaymentSignature } from "../../../../lib/razorpay";
 import { createPurchaseReceipt, RECEIPT_COOKIE } from "../../../../lib/purchase-receipt";
+import { downloadProductsForItems } from "../../../../lib/checkout-cart";
 
 export async function POST(request: Request) {
   try {
@@ -26,14 +27,14 @@ export async function POST(request: Request) {
     });
     let emailDelivery: "sent" | "processing" | "pending" = "pending";
     try {
-      const delivery = await deliverVerifiedPurchase({ paymentId, orderId, amount: payment.amount, priceTier: payment.priceTier, name: payment.name, email: payment.email, requestUrl: request.url });
+      const delivery = await deliverVerifiedPurchase({ paymentId, orderId, amount: payment.amount, priceTier: payment.priceTier, name: payment.name, email: payment.email, requestUrl: request.url, items: payment.items });
       emailDelivery = delivery.status;
     } catch (error) {
       console.error("Verified purchase email is pending", error instanceof Error ? error.message : error);
     }
     const expiresAt = Date.now() + 15 * 60 * 1000;
     const response = NextResponse.json({ emailDelivery, thankYouUrl: "/thank-you" });
-    response.cookies.set(RECEIPT_COOKIE, createPurchaseReceipt({ paymentId, orderId, amount: payment.amount, priceTier: payment.priceTier, deliveryStatus: emailDelivery === "sent" ? "sent" : "processing", expiresAt }), {
+    response.cookies.set(RECEIPT_COOKIE, createPurchaseReceipt({ paymentId, orderId, amount: payment.amount, priceTier: payment.priceTier, downloadProducts: downloadProductsForItems(payment.items), deliveryStatus: emailDelivery === "sent" ? "sent" : "processing", expiresAt }), {
       httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/thank-you", maxAge: 15 * 60,
     });
     response.headers.set("Cache-Control", "no-store");

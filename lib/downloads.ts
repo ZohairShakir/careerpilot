@@ -8,6 +8,8 @@ export const products = {
   resume: { filename: "Career-Pilot-AI-Ready-Resume-Template.docx", downloadName: "Career-Pilot-AI-Ready-Resume-Template.docx", contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
   checklist: { filename: "Career-Pilot-AI-Job-Search-Checklist.pdf", downloadName: "Career-Pilot-AI-Job-Search-Checklist.pdf", contentType: "application/pdf" },
   tracker: { filename: "Career-Pilot-Job-Application-Tracker.pdf", downloadName: "Career-Pilot-Job-Application-Tracker.pdf", contentType: "application/pdf" },
+  dailyJobSearchPlanner: { filename: "Career-Pilot-Daily-Job-Search-Planner.pdf", downloadName: "Career-Pilot-Daily-Job-Search-Planner.pdf", contentType: "application/pdf" },
+  "14DayJobSearchSprint": { filename: "Career-Pilot-14-Day-Job-Search-Sprint.pdf", downloadName: "Career-Pilot-14-Day-Job-Search-Sprint.pdf", contentType: "application/pdf" },
 } as const;
 
 export type ProductId = keyof typeof products;

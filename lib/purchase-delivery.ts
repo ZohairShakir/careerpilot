@@ -1,4 +1,5 @@
-import { createDownloadToken } from "./downloads";
+import { createDownloadToken, products, type ProductId } from "./downloads";
+import { bundleDownloadProducts, downloadProductsForItems, type CheckoutItem } from "./checkout-cart";
 import { offerRpc } from "./launch-offer";
 import type { PriceTier } from "./offer-config";
 
@@ -13,6 +14,7 @@ type VerifiedPurchase = {
   name: string | null;
   email: string | null;
   requestUrl: string;
+  items?: CheckoutItem[];
 };
 
 type DeliveryClaim = {
@@ -73,12 +75,17 @@ export async function deliverVerifiedPurchase(purchase: VerifiedPurchase): Promi
 
   const amount = purchase.amount / 100;
   const firstName = (purchase.name || "there").trim().split(/\s+/u)[0] || "there";
-  const bundleUrl = `${publicOrigin(purchase.requestUrl)}/api/download?token=${encodeURIComponent(createDownloadToken(purchase.paymentId, "bundle", expiresAt))}`;
+  const downloadProducts = purchase.items?.length ? downloadProductsForItems(purchase.items) : bundleDownloadProducts;
+  const downloadLinks = downloadProducts.map((product: ProductId) => ({ product, label: products[product].downloadName, url: `${publicOrigin(purchase.requestUrl)}/api/download?token=${encodeURIComponent(createDownloadToken(purchase.paymentId, product, expiresAt))}` }));
+  const bundleUrl = downloadLinks.find((link) => link.product === "bundle")?.url || downloadLinks[0]?.url;
+  if (!bundleUrl) throw new Error("No downloadable products were attached to the purchase");
+  const extraLinks = downloadLinks.filter((link) => link.product !== "bundle").map((link) => `${link.label}: ${link.url}`).join("\n");
   const safeName = escapeHtml(firstName);
   const safeUrl = escapeHtml(bundleUrl);
-  const subject = "Your CareerPilot bundle backup link";
-  const text = `Hi ${firstName},\n\nYour verified payment of ₹${amount} was successful. Your download was available immediately on the confirmation page; this is your backup link.\n\nDownload your CareerPilot bundle: ${bundleUrl}\n\nThis secure link expires in 7 days. Your purchase includes a 7-day refund policy.\n\nNeed help? Reply to this email or contact arkzlab@gmail.com.`;
-  const html = `<div style="max-width:600px;margin:0 auto;padding:36px 24px;color:#171916;font-family:Arial,sans-serif;line-height:1.6"><p style="color:#365846;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">CareerPilot</p><h1 style="margin:18px 0;color:#17382b;font-family:Georgia,serif;font-size:40px;line-height:1.05;font-weight:400">Your backup link is ready.</h1><p>Hi ${safeName}, your verified payment of <strong>₹${amount}</strong> was successful. Your download was available immediately on the confirmation page; this email keeps a secure backup link handy.</p><p><a href="${safeUrl}" style="display:block;margin:28px 0;padding:16px 20px;background:#365846;color:#fff;text-align:center;text-decoration:none;font-weight:700">Download your CareerPilot bundle</a></p><p style="font-size:13px;color:#676a64">This secure backup link expires in 7 days. Your purchase includes a 7-day refund policy.</p><p style="font-size:13px;color:#676a64">Need help? Reply to this email or contact <a href="mailto:arkzlab@gmail.com">arkzlab@gmail.com</a>.</p></div>`;
+  const subject = "Your CareerPilot download links";
+  const text = `Hi ${firstName},\n\nYour verified payment of ₹${amount} was successful. Your downloads were available immediately on the confirmation page; these are your backup links.\n\nDownload your CareerPilot bundle: ${bundleUrl}${extraLinks ? `\n\nAdditional downloads:\n${extraLinks}` : ""}\n\nThese secure links expire in 7 days. Your purchase includes a 7-day refund policy.\n\nNeed help? Reply to this email or contact arkzlab@gmail.com.`;
+  const extraHtml = downloadLinks.filter((link) => link.product !== "bundle").map((link) => `<li><a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a></li>`).join("");
+  const html = `<div style="max-width:600px;margin:0 auto;padding:36px 24px;color:#171916;font-family:Arial,sans-serif;line-height:1.6"><p style="color:#365846;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">CareerPilot</p><h1 style="margin:18px 0;color:#17382b;font-family:Georgia,serif;font-size:40px;line-height:1.05;font-weight:400">Your download links are ready.</h1><p>Hi ${safeName}, your verified payment of <strong>₹${amount}</strong> was successful. Your downloads were available immediately on the confirmation page; this email keeps secure backup links handy.</p><p><a href="${safeUrl}" style="display:block;margin:28px 0;padding:16px 20px;background:#365846;color:#fff;text-align:center;text-decoration:none;font-weight:700">Download your CareerPilot bundle</a></p>${extraHtml ? `<p style="font-weight:700">Additional downloads</p><ul>${extraHtml}</ul>` : ""}<p style="font-size:13px;color:#676a64">These secure backup links expire in 7 days. Your purchase includes a 7-day refund policy.</p><p style="font-size:13px;color:#676a64">Need help? Reply to this email or contact <a href="mailto:arkzlab@gmail.com">arkzlab@gmail.com</a>.</p></div>`;
 
   try {
     const response = await fetch(RESEND_API, {

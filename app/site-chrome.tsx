@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useOffer } from "./offer-provider";
 
 export function Brand() {
-  return <Link className="wordmark" href="/"><span className="mark" aria-hidden="true">✦</span>career pilot</Link>;
+  return <Link className="wordmark" href="/" aria-label="CareerPilot home"><span className="mark" aria-hidden="true">✦</span>career pilot</Link>;
 }
 
 export function ResourceHeader() {
