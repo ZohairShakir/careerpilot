@@ -21,7 +21,7 @@ export const planners: Planner[] = [
     price: 20,
     pages: 10,
     cadence: "Daily planning",
-    cover: "/assets/planners/daily-job-search-planner.png",
+    cover: "/assets/planners/daily-job-search-planner-yellow.png",
     includes: ["Daily focus pages", "Application priority prompts", "Follow-up space", "End-of-day reflection"],
   },
   {
@@ -33,7 +33,7 @@ export const planners: Planner[] = [
     price: 20,
     pages: 18,
     cadence: "14-day sprint",
-    cover: "/assets/planners/14-day-job-search-sprint.png",
+    cover: "/assets/planners/14-day-job-search-sprint-yellow.png",
     includes: ["14 focused daily plans", "Momentum checkpoints", "Application rhythm", "Weekly review pages"],
   },
   {
