@@ -126,13 +126,12 @@ export default function BundlePage() {
           <li><DownloadIcon /><span><b>Instant downloads</b><small>Links on screen + by email</small></span></li>
         </ul>
         <BundleVideos />
+        <section className="bundle-more-for-you bundle-inline-upsell" aria-label="More CareerPilot planners">
+          <header><h2>Planners to ace your search</h2></header>
+          <BundlePlannerUpsell planners={planners.slice(0, 2).map((planner) => ({ ...planner, cover: planner.slug === "daily-job-search-planner" ? "/assets/planners/daily-job-search-planner-yellow.png" : "/assets/planners/14-day-job-search-sprint-yellow.png" }))} />
+        </section>
       </div>
     </section>
-
-    <section className="bundle-more-for-you" aria-label="More CareerPilot planners"><div className="bundle-shell">
-      <header><h2>Planners to ace your search</h2></header>
-      <BundlePlannerUpsell planners={planners.slice(0, 2).map((planner) => ({ ...planner, cover: planner.slug === "daily-job-search-planner" ? "/assets/planners/daily-job-search-planner-yellow.png" : "/assets/planners/14-day-job-search-sprint-yellow.png" }))} />
-    </div></section>
 
     <div className="bundle-after-upsell-testimonials bundle-shell"><BundleReviews /></div>
 

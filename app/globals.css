@@ -1994,6 +1994,16 @@ h1 em,h2 em { font-weight:400; }
 .bundle-planner-add:focus-visible { outline:3px solid rgba(36,87,255,.28); outline-offset:3px; }
 .bundle-after-upsell-testimonials { padding-block:0 88px; }
 .bundle-after-upsell-testimonials .bundle-reviews { max-width:640px; margin:0 auto; }
+.bundle-inline-upsell { padding:52px 0 0; background:transparent; }
+.bundle-inline-upsell header { margin-bottom:22px; text-align:left; }
+.bundle-inline-upsell h2 { font-size:clamp(32px,3vw,45px); }
+.bundle-inline-upsell .bundle-planner-rail { max-width:none; margin:0; gap:12px; }
+.bundle-inline-upsell .bundle-planner-card { grid-template-columns:112px minmax(0,1fr) 42px; gap:14px; padding:14px; border-radius:14px; }
+.bundle-inline-upsell .bundle-planner-image { width:112px; }
+.bundle-inline-upsell .bundle-planner-copy { gap:6px; }
+.bundle-inline-upsell .bundle-planner-copy h3 { font-size:16px; }
+.bundle-inline-upsell .bundle-planner-copy p { font-size:13px; line-height:1.45; }
+.bundle-inline-upsell .bundle-planner-copy small { font-size:14px; }
 
 /* Compact pagination keeps the gallery focused on the current preview. */
 .bundle-gallery-pagination { position:absolute; left:50%; bottom:16px; z-index:1; display:flex; gap:7px; align-items:center; transform:translateX(-50%); padding:8px 11px; border:1px solid rgba(255,255,255,.65); border-radius:999px; background:rgba(255,255,255,.9); box-shadow:0 8px 22px rgba(10,22,51,.12); }
