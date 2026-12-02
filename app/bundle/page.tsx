@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     url: "/bundle",
     title: "CareerPilot AI Job Search Bundle",
     description: "Six connected digital resources for a clearer, more intentional job search.",
-    images: [{ url: "/assets/career-pilot-six-resource-bundle.png", width: 1536, height: 1024, alt: "CareerPilot AI Job Search Bundle with six digital resources" }],
+    images: [{ url: "/assets/ai-job-search-blueprint-promo.webp", width: 1254, height: 1254, alt: "The AI Job Search Blueprint with practical job-search outcomes" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "CareerPilot AI Job Search Bundle",
     description: "Six connected digital resources for a clearer, more intentional job search.",
-    images: ["/assets/career-pilot-six-resource-bundle.png"],
+    images: ["/assets/ai-job-search-blueprint-promo.webp"],
   },
 };
 
@@ -75,7 +75,7 @@ function structuredDataFor(price: number) {
         "@id": `${url}#product`,
         name: "CareerPilot AI Job Search Bundle",
         description: "A six-resource digital job-search system with a 67-page Blueprint, Quick Start Application guide, 30-Day Implementation Plan, AI-Ready Resume Template, Job Search Checklist, and Job Application Tracker.",
-        image: "https://careerpilot.store/assets/career-pilot-six-resource-bundle.png",
+        image: "https://careerpilot.store/assets/ai-job-search-blueprint-promo.webp",
         sku: "careerpilot-ai-job-search-bundle",
         brand: { "@type": "Brand", name: "CareerPilot" },
         category: "Career development digital resources",

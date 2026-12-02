@@ -7,16 +7,16 @@ type GalleryItem = { src: string; alt: string; width: number; height: number; la
 
 const gallery: readonly GalleryItem[] = [
   {
-    src: "/assets/ai-job-search-blueprint-orange.webp",
-    alt: "The AI Job Search Blueprint book on an orange background",
+    src: "/assets/ai-job-search-blueprint-promo.webp",
+    alt: "The AI Job Search Blueprint with practical job-search outcomes on an orange background",
     width: 1254,
     height: 1254,
     label: "AI Job Search Blueprint",
     fit: "cover",
   },
   {
-    src: "/assets/careerpilot-blueprint-gallery.png",
-    alt: "The AI Job Search Blueprint book cover",
+    src: "/assets/ai-job-search-blueprint-orange.webp",
+    alt: "The AI Job Search Blueprint book on an orange background",
     width: 1254,
     height: 1254,
     label: "Blueprint",
