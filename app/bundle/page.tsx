@@ -120,7 +120,7 @@ export default function BundlePage() {
         <p className="bundle-hook">Turn a vague job search into a repeatable application system: choose better-fit roles, tailor your resume to each job, and know what to do next for 30 days.</p>
         <ul className="bundle-benefits">{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
-        <p className="bundle-cta-note">One-time payment · Download links after Razorpay verification · 7-day refund window</p>
+        <p className="bundle-cta-note">One-time payment · Download links on screen + by email after payment · Request a refund within 7 days</p>
         <div className="bundle-social-proof" aria-label="100+ students trust CareerPilot">
           <span className="bundle-social-avatars" aria-hidden="true">
             {trustAvatars.map(([src], index) => <Image key={src} src={src} alt="" width={30} height={30} style={{ zIndex: trustAvatars.length - index }} />)}
@@ -130,7 +130,7 @@ export default function BundlePage() {
         <ul className="bundle-trust" aria-label="Purchase assurances">
           <li><ShieldIcon /><span><b>Secure payment</b><small>Powered by Razorpay</small></span></li>
           <li><RefundIcon /><span><b>7-day refund</b><small>Request by email within 7 days</small></span></li>
-          <li><DownloadIcon /><span><b>Instant access</b><small>Links appear after payment</small></span></li>
+          <li><DownloadIcon /><span><b>Instant downloads</b><small>Links on screen + by email</small></span></li>
         </ul>
         <BundleVideos />
       </div>
