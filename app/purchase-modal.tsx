@@ -35,6 +35,7 @@ export default function PurchaseModal({ offerToken, source, prefillName, prefill
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && closeModal();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    void loadCheckout().catch(() => undefined);
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [onClose]);
 
@@ -50,6 +51,7 @@ export default function PurchaseModal({ offerToken, source, prefillName, prefill
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
     const context = analyticsContext();
+    const checkoutReady = loadCheckout();
     try {
       const response = await fetch("/api/razorpay/order", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -60,7 +62,7 @@ export default function PurchaseModal({ offerToken, source, prefillName, prefill
       setQuotedPrice(order.amount / 100);
       void refresh();
       track("checkout_details_submitted", { value: order.amount / 100, placement: source || "standard", price_tier: order.priceTier });
-      await loadCheckout();
+      await checkoutReady;
       const checkout = new window.Razorpay!({
         key: order.keyId, amount: order.amount, currency: order.currency, name: "Career Pilot",
         description: "AI Job Search Bundle", order_id: order.orderId, prefill: { name, email },

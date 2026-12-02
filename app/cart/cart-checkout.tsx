@@ -30,7 +30,7 @@ export default function CartCheckout({ placement, source, plannerSlugs = [], tot
   const checkoutPrice = quotedPrice ?? totalPrice ?? offer.currentPrice;
   const savings = Math.max(0, offer.regularPrice - checkoutPrice);
 
-  useEffect(() => { track("checkout_opened", { placement: placement || "cart", value: offer.currentPrice }); }, [placement, offer.currentPrice]);
+  useEffect(() => { track("checkout_opened", { placement: placement || "cart", value: offer.currentPrice }); void loadCheckout().catch(() => undefined); }, [placement, offer.currentPrice]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,6 +39,7 @@ export default function CartCheckout({ placement, source, plannerSlugs = [], tot
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
     const context = analyticsContext();
+    const checkoutReady = loadCheckout();
     try {
       const response = await fetch("/api/razorpay/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, plannerSlugs, ...context }) });
       const order = await response.json();
@@ -46,7 +47,7 @@ export default function CartCheckout({ placement, source, plannerSlugs = [], tot
       setQuotedPrice(order.amount / 100);
       void refresh();
       track("checkout_details_submitted", { value: order.amount / 100, placement: placement || "cart", price_tier: order.priceTier });
-      await loadCheckout();
+      await checkoutReady;
       const checkout = new window.Razorpay!({
         key: order.keyId, amount: order.amount, currency: order.currency, name: "Career Pilot", description: plannerSlugs.length ? "CareerPilot bundle and planner" : "AI Job Search Bundle", order_id: order.orderId, prefill: { name, email }, theme: { color: "#365846" },
         handler: async (payment: Record<string, string>) => {

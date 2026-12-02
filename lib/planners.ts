@@ -45,7 +45,7 @@ export const planners: Planner[] = [
     price: 149,
     pages: 14,
     cadence: "Per interview",
-    cover: "/assets/planners/interview-preparation-planner.png",
+    cover: "/assets/planners/interview-preparation-planner-yellow.png",
     includes: ["Role research guide", "Story and answer practice", "Question bank", "Follow-up checklist"],
   },
   {

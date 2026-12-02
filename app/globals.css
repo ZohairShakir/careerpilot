@@ -466,7 +466,7 @@ a { color:inherit; text-decoration:none; }
 .cart-gift-wheel-pointer { position:absolute; top:-2px; left:50%; z-index:2; transform:translateX(-50%); color:var(--navy); font-size:15px; line-height:1; }
 .cart-gift-wheel { position:relative; width:96px; height:96px; overflow:hidden; border:4px solid #fff; border-radius:50%; background:conic-gradient(var(--amber) 0 90deg,#6f8fe5 90deg 180deg,var(--navy) 180deg 270deg,#9fb1d6 270deg 360deg); box-shadow:0 5px 12px rgba(10,22,51,.15); }
 .cart-gift-wheel::after { position:absolute; inset:4px; border:1px solid rgba(255,255,255,.55); border-radius:50%; content:""; }
-.cart-gift-wheel-label { position:absolute; z-index:1; width:46px; color:#fff; font-size:8px; font-weight:800; line-height:1.05; text-align:center; text-transform:uppercase; }
+.cart-gift-wheel-label { position:absolute; z-index:1; width:46px; min-height:22px; display:grid; place-items:center; padding:4px 5px; border:1px solid rgba(255,255,255,.78); border-radius:8px; background:rgba(255,255,255,.88); box-shadow:0 3px 8px rgba(10,22,51,.12); color:var(--navy); font-size:7px; font-weight:900; line-height:1.05; text-align:center; text-transform:uppercase; }
 .label-free { top:18px; right:8px; color:var(--navy); }
 .label-off { right:8px; bottom:18px; transform:none; }
 .label-credit { bottom:18px; left:8px; transform:none; }
@@ -476,7 +476,7 @@ a { color:inherit; text-decoration:none; }
 .cart-gift-wheel-wrap.is-large .cart-gift-wheel-pointer { top:-3px; font-size:24px; }
 .cart-gift-wheel-wrap.is-large .cart-gift-wheel { width:250px; height:250px; border-width:8px; box-shadow:0 16px 30px rgba(10,22,51,.2),0 0 0 1px rgba(36,87,255,.12); }
 .cart-gift-wheel-wrap.is-large .cart-gift-wheel::after { inset:8px; border-width:2px; }
-.cart-gift-wheel-wrap.is-large .cart-gift-wheel-label { width:100px; font-size:14px; line-height:1.1; }
+.cart-gift-wheel-wrap.is-large .cart-gift-wheel-label { width:104px; min-height:36px; padding:7px 8px; border-radius:11px; font-size:11px; line-height:1.1; }
 .cart-gift-wheel-wrap.is-large .label-free { top:58px; right:20px; }
 .cart-gift-wheel-wrap.is-large .label-off { right:20px; bottom:58px; transform:none; }
 .cart-gift-wheel-wrap.is-large .label-credit { bottom:58px; left:20px; transform:none; }

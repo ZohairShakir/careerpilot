@@ -3,9 +3,18 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Planner } from "../../lib/planners";
+import { CART_PLANNERS_STORAGE_KEY } from "../../lib/cart-state";
 
 export default function BundlePlannerUpsell({ planners }: { planners: Planner[] }) {
-  const [added, setAdded] = useState<string[]>([]);
+  const [added, setAdded] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+    const stored = window.localStorage.getItem(CART_PLANNERS_STORAGE_KEY);
+    if (!stored) return [];
+    try {
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed) ? [...new Set(parsed.filter((slug): slug is string => typeof slug === "string" && planners.some((planner) => planner.slug === slug)))].slice(0, 2) : [];
+    } catch { return []; }
+  });
 
   useEffect(() => {
     const onPlannerChange = (event: Event) => {
@@ -19,6 +28,7 @@ export default function BundlePlannerUpsell({ planners }: { planners: Planner[] 
   function quickAdd(slug: string) {
     const next = added.includes(slug) ? added.filter((item) => item !== slug) : [...added, slug];
     setAdded(next);
+    window.localStorage.setItem(CART_PLANNERS_STORAGE_KEY, JSON.stringify(next));
     window.dispatchEvent(new CustomEvent("careerpilot:cart-planners-change", { detail: { plannerSlugs: next } }));
   }
 

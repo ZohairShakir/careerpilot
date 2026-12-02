@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useOffer } from "./offer-provider";
 import CartDrawer from "./cart/cart-drawer";
 import { getPlanner } from "../lib/planners";
+import { CART_PLANNERS_STORAGE_KEY } from "../lib/cart-state";
 
 export function Brand() {
   return <Link className="wordmark" href="/" aria-label="CareerPilot home"><span className="mark" aria-hidden="true">✦</span>career pilot</Link>;
@@ -30,18 +31,28 @@ export function ResourceHeader() {
     setDrawer("cart");
   }
   function syncPlannerSlugs(nextPlannerSlugs: string[]) {
+    const valid = validPlannerSlugs(nextPlannerSlugs);
     setCartHasBundle(true);
-    setPlannerSlugs(validPlannerSlugs(nextPlannerSlugs));
-    window.dispatchEvent(new CustomEvent("careerpilot:cart-planners-change", { detail: { plannerSlugs: nextPlannerSlugs } }));
+    setPlannerSlugs(valid);
+    window.localStorage.setItem(CART_PLANNERS_STORAGE_KEY, JSON.stringify(valid));
+    window.dispatchEvent(new CustomEvent("careerpilot:cart-planners-change", { detail: { plannerSlugs: valid } }));
   }
   useEffect(() => {
+    const stored = window.localStorage.getItem(CART_PLANNERS_STORAGE_KEY);
+    if (stored) {
+      try {
+        const valid = validPlannerSlugs(JSON.parse(stored));
+        setPlannerSlugs(valid);
+        if (valid.length) setCartHasBundle(true);
+      } catch { window.localStorage.removeItem(CART_PLANNERS_STORAGE_KEY); }
+    }
     const onCartOpen = (event: Event) => {
       const plannerSlugs = (event as CustomEvent<{ plannerSlugs?: string[] }>).detail?.plannerSlugs;
       openCart(Array.isArray(plannerSlugs) ? plannerSlugs : undefined);
     };
     const onPlannerChange = (event: Event) => {
       const plannerSlugs = (event as CustomEvent<{ plannerSlugs?: string[] }>).detail?.plannerSlugs;
-      if (Array.isArray(plannerSlugs)) { setCartHasBundle(true); setPlannerSlugs(validPlannerSlugs(plannerSlugs)); }
+      if (Array.isArray(plannerSlugs)) { const valid = validPlannerSlugs(plannerSlugs); setCartHasBundle(true); setPlannerSlugs(valid); window.localStorage.setItem(CART_PLANNERS_STORAGE_KEY, JSON.stringify(valid)); }
     };
     window.addEventListener("careerpilot:open-cart", onCartOpen);
     window.addEventListener("careerpilot:cart-planners-change", onPlannerChange);
