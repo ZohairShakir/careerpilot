@@ -445,7 +445,7 @@ a { color:inherit; text-decoration:none; }
 .nav-cart-total { display:flex; justify-content:space-between; margin:22px 0; color:var(--ink); font-size:15px; }
 .nav-cart-drawer>.buy-button { width:100%; display:grid; place-items:center; min-height:54px; }
 .nav-cart-drawer>p { margin:14px 0 0; color:var(--muted); font-size:11px; text-align:center; }
-.cart-drawer { width:min(100%,560px); padding:0; background:#fff; color:var(--navy); }
+.cart-drawer { width:min(100%,560px); display:flex; flex-direction:column; padding:0; background:#fff; color:var(--navy); }
 .cart-drawer-header { min-height:84px; padding:22px 34px 16px!important; border-bottom:0!important; }
 .cart-drawer-header h2 { display:flex; align-items:center; gap:14px; color:var(--navy); font:700 42px/1 'DM Sans',sans-serif; letter-spacing:-.04em; }
 .cart-drawer-header h2 span { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:var(--navy); color:#fff; font:700 20px/1 'DM Sans',sans-serif; }
@@ -457,11 +457,23 @@ a { color:inherit; text-decoration:none; }
 .cart-drawer-gift-progress { height:5px; overflow:hidden; border-radius:99px; background:#d4e1f8; }
 .cart-drawer-gift-progress span { display:block; height:100%; border-radius:inherit; background:var(--blue); transition:width .25s ease; }
 .cart-drawer-gift.is-unlocked .cart-drawer-gift-progress span { background:var(--amber); }
-.cart-drawer-items { padding:0 34px; }
+.cart-drawer-items { flex:1; min-height:0; overflow:auto; padding:0 34px; }
 .cart-drawer-item { position:relative; display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:13px; align-items:start; padding:19px 0; border-bottom:1px solid #dbe3f1; }
 .cart-drawer-item>img { width:72px; height:72px; object-fit:cover; border-radius:10px; background:#f1f4fb; }
 .cart-drawer-item h3 { margin:5px 0 7px; color:var(--navy); font-size:16px; line-height:1.25; }
 .cart-drawer-item p { margin:0; color:#66758f; font-size:12px; line-height:1.45; }
+.cart-drawer-bottom { flex:0 0 auto; background:#fff; box-shadow:0 -10px 22px rgba(10,22,51,.06); }
+.cart-drawer-upsell { padding:13px 34px 4px; background:#f3f7ff; border-top:1px solid #dbe3f1; }
+.cart-drawer-upsell>header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.cart-drawer-upsell>header strong { color:var(--navy); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+.cart-drawer-upsell>header span { color:var(--muted); font-size:11px; }
+.cart-drawer-upsell article { display:grid; grid-template-columns:56px minmax(0,1fr) 32px; gap:11px; align-items:center; padding:9px 0; border-top:1px solid rgba(36,87,255,.12); }
+.cart-drawer-upsell article>img { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+.cart-drawer-upsell h3 { margin:0 0 3px; color:var(--navy); font-size:13px; line-height:1.25; }
+.cart-drawer-upsell p { margin:0 0 4px; color:var(--muted); font-size:11px; }
+.cart-drawer-upsell article strong { color:var(--navy); font-size:13px; }
+.cart-drawer-upsell article button { width:32px; height:32px; display:grid; place-items:center; padding:0; border:1px solid #b9c8df; border-radius:50%; background:#fff; color:var(--navy); font-size:22px; line-height:1; cursor:pointer; transition:background .18s,border-color .18s,color .18s; }
+.cart-drawer-upsell article button:hover { border-color:var(--blue); background:var(--blue); color:#fff; }
 .cart-drawer-item strong { display:block; margin-top:8px; color:var(--navy); font-size:16px; }
 .cart-drawer-kicker { color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
 .cart-drawer-remove { padding:0; border:0; background:none; color:#718099; font-size:25px; line-height:1; cursor:pointer; }
@@ -896,6 +908,7 @@ h1 em,h2 em { font-weight:400; }
   .cart-drawer-header { min-height:76px; padding:20px 20px 14px!important; }
   .cart-drawer-gift { padding:12px 20px; }
   .cart-drawer-items { padding-inline:20px; }
+  .cart-drawer-upsell { padding-inline:20px; }
   .cart-drawer-summary { padding-inline:20px; }
   .cart-drawer-checkout-cta { width:calc(100% - 40px); margin-inline:20px; }
   .cart-drawer-note { margin-inline:20px; }
