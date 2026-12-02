@@ -7,11 +7,11 @@ type GalleryItem = { src: string; alt: string; width: number; height: number; la
 
 const gallery: readonly GalleryItem[] = [
   {
-    src: "/assets/careerpilot-bundle-gallery.png",
-    alt: "The CareerPilot job-search bundle: Blueprint, Quick Start guide, 30-day plan, resume template, checklist and tracker",
+    src: "/assets/ai-job-search-blueprint-orange.webp",
+    alt: "The AI Job Search Blueprint book on an orange background",
     width: 1254,
     height: 1254,
-    label: "Complete bundle",
+    label: "AI Job Search Blueprint",
     fit: "cover",
   },
   {
@@ -70,13 +70,10 @@ export default function BundleGallery() {
 
   return <section className="bundle-gallery" aria-label="CareerPilot bundle previews">
     <div className={`bundle-gallery-main ${active.fit === "contain" ? "is-contain" : ""}`}>
-      <Image key={active.src} src={active.src} alt={active.alt} width={active.width} height={active.height} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1100px) 48vw, 650px" priority={activeIndex === 0} />
-      <span className="bundle-gallery-count" aria-hidden="true">{activeIndex + 1} / {gallery.length}</span>
-    </div>
-    <div className="bundle-gallery-thumbnails" role="list" aria-label="Choose a bundle preview">
-      {gallery.map((item, index) => <button type="button" role="listitem" className={index === activeIndex ? "is-active" : ""} key={item.src} onClick={() => setActiveIndex(index)} aria-label={`Show ${item.label}`} aria-pressed={index === activeIndex}>
-        <Image src={item.src} alt="" width={item.width} height={item.height} sizes="92px" />
-      </button>)}
+      <Image key={active.src} src={active.src} alt={active.alt} width={active.width} height={active.height} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 48vw, 650px" priority={activeIndex === 0} />
+      <div className="bundle-gallery-pagination" role="tablist" aria-label="Choose a product preview">
+        {gallery.map((item, index) => <button type="button" role="tab" key={item.src} onClick={() => setActiveIndex(index)} aria-label={`Show ${item.label}`} aria-selected={index === activeIndex} className={index === activeIndex ? "is-active" : ""} />)}
+      </div>
     </div>
   </section>;
 }

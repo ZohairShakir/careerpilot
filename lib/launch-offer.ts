@@ -34,6 +34,7 @@ export function initialDisplayOfferStatus(): OfferStatus {
 }
 export async function effectiveOfferStatus(token?: string | null): Promise<OfferStatus> {
   const base = await getOfferStatus();
+  if (!launchEnabled()) return { ...base, launchActive: false, spotsLeft: null, currentPrice: OFFER_CONFIG.REGULAR_PRICE, fallbackPrice: OFFER_CONFIG.REGULAR_PRICE, regularPrice: OFFER_CONFIG.REGULAR_PRICE, flashActive: false, flashExpiresAt: null };
   const flash = await readFlashOffer(token);
   return flash.active
     ? { ...base, currentPrice: OFFER_CONFIG.FLASH_PRICE, flashActive: true, flashExpiresAt: flash.expiresAt }

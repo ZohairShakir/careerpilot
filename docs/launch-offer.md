@@ -1,6 +1,6 @@
 # Launch offer operations
 
-Pricing lives in `lib/offer-config.ts`: regular/reference price ₹499, a signed 10-minute welcome price of ₹100, launch ₹149, after launch ₹299, cap 20. When the welcome timer expires, the visitor falls back to the currently available launch or post-launch price. The server ignores browser amounts and old promo/Job Fit discount tokens. Existing captured orders at legacy prices remain eligible for downloads.
+Pricing lives in `lib/offer-config.ts`. The current bundle offer is a fixed ₹49 one-time price. The older signed welcome, launch, and post-launch tiers remain in the database schema for historical orders and compatibility; new storefront orders use the fixed offer. The server ignores browser amounts and old promo/Job Fit discount tokens. Existing captured orders at legacy prices remain eligible for downloads.
 
 ## Before production deployment
 

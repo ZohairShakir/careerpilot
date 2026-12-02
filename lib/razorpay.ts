@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { offerParameters, offerRpc, type Reservation } from "./launch-offer";
 import { supabaseRequest } from "./supabase";
-import { OFFER_CONFIG, type PriceTier } from "./offer-config";
+import { OFFER_CONFIG, launchEnabled, type PriceTier } from "./offer-config";
 
 const API = "https://api.razorpay.com/v1";
 function credentials() {
@@ -15,7 +15,7 @@ function authHeader() {
 }
 export async function createOrder(name: string, email: string, sessionId: string | null, attribution: Record<string,string>, flashActive = false) {
   const commonParameters = { ...offerParameters(), p_name: name, p_email: email, p_session_id: sessionId, p_attribution: attribution };
-  const reservation = flashActive
+  const reservation = launchEnabled() && flashActive
     ? await offerRpc<Reservation>("reserve_timed_offer_order", { ...commonParameters, p_flash_active: true, p_flash_amount: OFFER_CONFIG.FLASH_PRICE * 100 })
     : await offerRpc<Reservation>("reserve_launch_order", commonParameters);
   let created = false;
@@ -57,7 +57,7 @@ export async function capturedPayment(paymentId: string, expectedOrderId?: strin
   if (order.amount !== payment.amount || order.currency !== payment.currency || notes?.product !== "career-pilot-bundle") return null;
   const tier = notes.price_tier;
   return { amount: payment.amount, currency: payment.currency, orderId: payment.order_id, name: notes.name || null, email: notes.email || payment.email || null,
-    priceTier: (tier === "flash_100" || tier === "launch_149" || tier === "regular_299" ? tier : "legacy") as PriceTier, reservationId: notes.reservation_id || null };
+    priceTier: (tier === "flash_100" || tier === "launch_149" || tier === "regular_299" || tier === "fixed_49" ? tier : "legacy") as PriceTier, reservationId: notes.reservation_id || null };
 }
 export function verifyWebhook(rawBody: string, signature: string) {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import BundleGallery from "./bundle-gallery";
 import BundleOffer from "./bundle-offer";
 import { BundleReviews, BundleVideos } from "./bundle-proof";
@@ -19,13 +18,13 @@ export const metadata: Metadata = {
     url: "/bundle",
     title: "CareerPilot AI Job Search Bundle",
     description: "Six connected digital resources for a clearer, more intentional job search.",
-    images: [{ url: "/assets/careerpilot-bundle-gallery.png", width: 1254, height: 1254, alt: "CareerPilot AI Job Search Bundle with six digital resources" }],
+    images: [{ url: "/assets/career-pilot-six-resource-bundle.png", width: 1536, height: 1024, alt: "CareerPilot AI Job Search Bundle with six digital resources" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "CareerPilot AI Job Search Bundle",
     description: "Six connected digital resources for a clearer, more intentional job search.",
-    images: ["/assets/careerpilot-bundle-gallery.png"],
+    images: ["/assets/career-pilot-six-resource-bundle.png"],
   },
 };
 
@@ -39,9 +38,9 @@ const faqs = [
 ] as const;
 
 const benefits = [
-  "50 ready-to-use AI prompts to find the right role, fix your resume and tailor every application",
-  "Finish your first properly optimized application in about 75 minutes with the Quick Start guide",
-  "A day-by-day 30-day plan, plus a checklist, a tracker and an editable resume template",
+  "50 prompts to choose roles, improve your resume and tailor applications",
+  "Build one tailored application in about 75 minutes",
+  "30-day plan, checklist, tracker and editable resume template",
 ] as const;
 
 const inside = [
@@ -69,7 +68,7 @@ function structuredDataFor(price: number) {
         "@id": `${url}#product`,
         name: "CareerPilot AI Job Search Bundle",
         description: "A six-resource digital job-search system with a 67-page Blueprint, Quick Start Application guide, 30-Day Implementation Plan, AI-Ready Resume Template, Job Search Checklist, and Job Application Tracker.",
-        image: "https://careerpilot.store/assets/careerpilot-bundle-gallery.png",
+        image: "https://careerpilot.store/assets/career-pilot-six-resource-bundle.png",
         sku: "careerpilot-ai-job-search-bundle",
         brand: { "@type": "Brand", name: "CareerPilot" },
         category: "Career development digital resources",
@@ -107,23 +106,30 @@ export default function BundlePage() {
     <section className="bundle-product bundle-shell">
       <BundleGallery />
       <div className="bundle-summary">
-        <p className="bundle-breadcrumb"><Link href="/">Home</Link><span>/</span>CareerPilot Bundle</p>
         <p className="bundle-eyebrow">For freshers, career switchers and non-tech professionals</p>
+        <div className="bundle-product-rating" aria-label="Five-star visual marker for a practical six-resource system"><span aria-hidden="true">★★★★★</span><small>Practical six-resource system</small></div>
         <h1>The AI Job Search<br />6-in-1 Bundle</h1>
+        <BundleOffer />
         <p className="bundle-hook">Know which roles to go for, tailor every application with AI, and stay consistent for 30 days.</p>
         <ul className="bundle-benefits">{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
-        <BundleOffer />
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
         <p className="bundle-cta-note">One-time payment · Download immediately · 7-day refund</p>
+        <p className="bundle-social-proof">Built for students, freshers, and early-career job seekers</p>
         <ul className="bundle-trust" aria-label="Purchase assurances">
           <li><ShieldIcon /><span><b>Secure payment</b><small>Powered by Razorpay</small></span></li>
           <li><RefundIcon /><span><b>7-day refund</b><small>Email us within 7 days</small></span></li>
           <li><DownloadIcon /><span><b>Instant access</b><small>Download + email links</small></span></li>
         </ul>
-        <BundleReviews />
         <BundleVideos />
       </div>
     </section>
+
+    <section className="bundle-more-for-you" aria-label="More CareerPilot planners"><div className="bundle-shell">
+      <header><h2>Planners to ace your search</h2></header>
+      <div className="bundle-planner-rail">{planners.slice(0, 2).map((planner) => <a className="bundle-planner-card" href={`/planners/${planner.slug}`} key={planner.slug}><span className="bundle-planner-image"><Image src={planner.cover} alt="" fill sizes="132px" /></span><span className="bundle-planner-copy"><h3>{planner.title}</h3><small>₹{planner.price}</small></span><span className="bundle-planner-add" aria-hidden="true">+</span></a>)}</div>
+    </div></section>
+
+    <div className="bundle-after-upsell-testimonials bundle-shell"><BundleReviews /></div>
 
     <section className="bundle-included" aria-labelledby="bundle-inside-title">
       <div className="bundle-shell">
@@ -150,10 +156,6 @@ export default function BundlePage() {
       <PurchaseButton label="Get instant access" placement="bundle_close" />
     </div></section>
 
-    <section className="bundle-more-for-you" aria-label="More CareerPilot planners"><div className="bundle-shell">
-      <header><h2>You may also like</h2></header>
-      <div className="bundle-planner-rail">{planners.slice(0, 4).map((planner) => <Link className="bundle-planner-card" href={`/planners/${planner.slug}`} key={planner.slug}><span className="bundle-planner-image"><Image src={planner.cover} alt="" fill sizes="(max-width: 640px) 70vw, 25vw" /></span><h3>{planner.title}</h3><small>₹{planner.price}</small></Link>)}</div>
-    </div></section>
     <ResourceFooter />
     <BundleStickyBar />
   </main>;

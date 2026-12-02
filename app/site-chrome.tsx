@@ -26,7 +26,12 @@ export function ResourceHeader() {
   ].filter((item) => item.title.toLowerCase().includes(query.toLowerCase()) || item.description.toLowerCase().includes(query.toLowerCase()));
   return (
     <>
-      <div className="announcement-bar"><span aria-hidden="true">✦</span> Launch price: CareerPilot AI Job Search Bundle — ₹{offer.currentPrice}</div>
+      <div className="announcement-bar" role="status" aria-label={`CareerPilot AI Job Search Bundle — ₹${offer.currentPrice} one-time`}>
+        <div className="announcement-bar-track">
+          <span aria-hidden="true">✦</span><span className="announcement-bar-copy">CareerPilot AI Job Search Bundle — ₹{offer.currentPrice} one-time</span>
+          <span aria-hidden="true">✦</span><span className="announcement-bar-copy" aria-hidden="true">CareerPilot AI Job Search Bundle — ₹{offer.currentPrice} one-time</span>
+        </div>
+      </div>
       <header className="nav shell resource-nav">
         <Brand />
         <nav className="site-nav-links" aria-label="Primary navigation">

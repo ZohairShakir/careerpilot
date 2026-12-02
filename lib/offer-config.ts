@@ -1,14 +1,14 @@
 export const OFFER_CONFIG = {
-  REGULAR_PRICE: 499,
-  FLASH_PRICE: 100,
+  REGULAR_PRICE: 49,
+  FLASH_PRICE: 49,
   FLASH_MINUTES: 10,
-  LAUNCH_PRICE: 149,
-  POST_LAUNCH_PRICE: 299,
+  LAUNCH_PRICE: 49,
+  POST_LAUNCH_PRICE: 49,
   LAUNCH_CAP: 20,
   RESERVATION_MINUTES: 15,
 } as const;
 
-export type PriceTier = "flash_100" | "launch_149" | "regular_299" | "legacy";
+export type PriceTier = "flash_100" | "launch_149" | "regular_299" | "fixed_49" | "legacy";
 export type OfferStatus = {
   launchActive: boolean;
   spotsLeft: number | null;
@@ -18,9 +18,9 @@ export type OfferStatus = {
   flashActive: boolean;
   flashExpiresAt: string | null;
 };
-export const priceTier = (price: number): PriceTier => price === OFFER_CONFIG.FLASH_PRICE ? "flash_100" : price === OFFER_CONFIG.LAUNCH_PRICE ? "launch_149" : "regular_299";
+export const priceTier = (price: number): PriceTier => price === OFFER_CONFIG.REGULAR_PRICE ? "fixed_49" : price === OFFER_CONFIG.FLASH_PRICE ? "flash_100" : price === OFFER_CONFIG.LAUNCH_PRICE ? "launch_149" : "regular_299";
 
-export function launchEnabled() { return process.env.LAUNCH_ENABLED !== "false"; }
+export function launchEnabled() { return false; }
 export function offerCampaign() {
   const key = process.env.RAZORPAY_KEY_ID || "";
   if (key.startsWith("rzp_test_")) return `test:${process.env.LAUNCH_TEST_RUN || "default"}`;

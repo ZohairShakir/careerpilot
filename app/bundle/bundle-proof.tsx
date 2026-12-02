@@ -69,14 +69,14 @@ export function BundleVideos() {
   return <section className="bundle-video-section" aria-label="CareerPilot videos">
     <div className="bundle-video-rail">
         {videos.map((video, index) => <button type="button" className="bundle-video-card" key={video.src} aria-label={`Open ${video.label} in reel viewer`} onClick={() => setViewerIndex(index)}>
-          <video muted playsInline preload="none" poster={video.poster} aria-label={video.label} />
+          <video autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label={video.label}><source src={video.src} type="video/mp4" /></video>
           <span className="bundle-video-play" aria-hidden="true">▶</span>
         </button>)}
     </div>
     {viewerIndex !== null ? <div className="reel-viewer" role="dialog" aria-modal="true" aria-label="CareerPilot video viewer" onTouchStart={(event) => setTouchStart(event.touches[0]?.clientY ?? null)} onTouchEnd={(event) => { const end = event.changedTouches[0]?.clientY; if (touchStart !== null && end !== undefined && Math.abs(touchStart - end) > 45) moveViewer(touchStart > end ? 1 : -1); setTouchStart(null); }} onWheel={(event) => { if (Math.abs(event.deltaY) > 18) moveViewer(event.deltaY > 0 ? 1 : -1); }}>
       <div className="reel-viewer-frame"><div className={`reel-viewer-media reel-swipe-${swipeDirection}`} key={videos[viewerIndex].src}><video ref={viewerVideoRef} autoPlay muted={isMuted} loop playsInline preload="auto" poster={videos[viewerIndex].poster} className="reel-viewer-video" aria-label={videos[viewerIndex].label}><source src={videos[viewerIndex].src} type="video/mp4" /></video></div>
         <div className="reel-viewer-top"><span>{viewerIndex + 1} / {videos.length}</span><div><button type="button" className="reel-viewer-sound" aria-label={isMuted ? "Turn sound on" : "Mute video"} aria-pressed={!isMuted} onClick={() => setIsMuted((muted) => !muted)}><VolumeIcon muted={isMuted} /></button><button type="button" className="reel-viewer-close" aria-label="Close video viewer" onClick={() => setViewerIndex(null)}>×</button></div></div>
-        <div className="reel-viewer-meta"><p>{videos[viewerIndex].label}</p><small>Swipe up or down for the next reel</small><Link className="reel-product-cta" href="/cart" onClick={() => setViewerIndex(null)}><Image src="/assets/careerpilot-bundle-gallery.png" alt="CareerPilot Bundle" width={92} height={92} /><span><b>CareerPilot Bundle</b><em><del>₹{offer.regularPrice}</del> ₹{offer.currentPrice}</em></span><strong>Get the bundle</strong></Link></div>
+        <div className="reel-viewer-meta"><p>{videos[viewerIndex].label}</p><small>Swipe up or down for the next reel</small><Link className="reel-product-cta" href="/cart" onClick={() => setViewerIndex(null)}><Image src="/assets/career-pilot-six-resource-bundle.png" alt="CareerPilot Bundle" width={92} height={61} /><span><b>CareerPilot Bundle</b><em><del>₹{offer.regularPrice}</del> ₹{offer.currentPrice}</em></span><strong>Get the bundle</strong></Link></div>
       </div>
     </div> : null}
   </section>;
