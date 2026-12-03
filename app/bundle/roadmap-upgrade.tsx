@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import Image from "next/image";
 import { analyticsContext, track } from "../analytics";
 
 type Values = Record<string, string>;

@@ -113,8 +113,8 @@ export default function BundlePage() {
         <BundleOffer />
         <p className="bundle-hook">Turn a vague job search into a repeatable application system: choose better-fit roles, tailor your resume to each job, and know what to do next for 30 days.</p>
         <BundleProductPreview />
-        <RoadmapUpgrade />
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
+        <RoadmapUpgrade />
         <p className="bundle-cta-note">One-time payment · Download links on screen + by email after payment · Request a refund within 7 days</p>
         <div className="bundle-social-proof" aria-label="100+ students trust CareerPilot">
           <span className="bundle-social-avatars" aria-hidden="true">
