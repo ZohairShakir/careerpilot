@@ -5,9 +5,9 @@ import Image from "next/image";
 import { useOffer } from "../offer-provider";
 
 const reviews = [
-  { name: "Alex M.", photo: "/assets/testimonial-alex-v2.webp", quote: "Finally, a structured approach to job hunting. The prompts saved me hours." },
-  { name: "Sarah K.", photo: "/assets/testimonial-sarah-v2.webp", quote: "The resume prompts helped me communicate better." },
-  { name: "David R.", photo: "/assets/testimonial-david-v2.webp", quote: "I was applying randomly before. Now I actually have a system." },
+  { name: "Alex M.", photo: "/assets/review-avatar-alex.webp", quote: "Finally, a structured approach to job hunting. The prompts saved me hours." },
+  { name: "Sarah K.", photo: "/assets/review-avatar-sarah.webp", quote: "The resume prompts helped me communicate better." },
+  { name: "David R.", photo: "/assets/review-avatar-david.webp", quote: "I was applying randomly before. Now I actually have a system." },
 ] as const;
 
 const videos = [
@@ -17,16 +17,14 @@ const videos = [
 ] as const;
 
 export function BundleReviews() {
-  const [activeReview, setActiveReview] = useState(0);
-  const review = reviews[activeReview];
   return <section className="bundle-reviews" aria-label="CareerPilot customer reviews">
-    <article className="bundle-review-card">
-      <Image className="bundle-review-avatar" src={review.photo} alt="" width={86} height={86} sizes="43px" />
-      <div className="bundle-review-copy"><strong>{review.name}</strong><span className="bundle-review-source">Customer feedback</span><p>“{review.quote}”</p></div>
-      <span className="bundle-review-attribution">Customer note</span>
-    </article>
-    <div className="bundle-review-dots" role="tablist" aria-label="Choose a review">
-      {reviews.map((item, index) => <button type="button" key={item.name} role="tab" aria-label={`Show review from ${item.name}`} aria-selected={index === activeReview} className={index === activeReview ? "is-active" : ""} onClick={() => setActiveReview(index)} />)}
+    <header className="bundle-reviews-heading"><p>Customer notes</p><h2>What a clearer process feels like.</h2><span>A few short notes from customers about using the resources in their search.</span></header>
+    <div className="bundle-review-grid">
+      {reviews.map((review) => <article className="bundle-review-card" key={review.name}>
+        <div className="bundle-review-person"><Image className="bundle-review-avatar" src={review.photo} alt="" width={86} height={86} sizes="56px" /><div><strong>{review.name}</strong><span>Customer feedback</span></div></div>
+        <blockquote>“{review.quote}”</blockquote>
+        <small>Customer note</small>
+      </article>)}
     </div>
   </section>;
 }
