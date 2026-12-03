@@ -1987,6 +1987,16 @@ h1 em,h2 em { font-weight:400; }
 .bundle-planner-add:focus-visible { outline:3px solid rgba(36,87,255,.28); outline-offset:3px; }
 .bundle-after-upsell-testimonials { padding-block:0 88px; }
 .bundle-after-upsell-testimonials .bundle-reviews { max-width:640px; margin:0 auto; }
+.bundle-compare { padding-block:76px 88px; }
+.bundle-compare>header { max-width:700px; }
+.bundle-compare>header h2 { margin-top:10px; color:var(--navy); font:700 clamp(37px,4.3vw,58px)/1.02 'DM Sans',sans-serif; letter-spacing:-.05em; }
+.bundle-compare>header span { display:block; max-width:620px; margin-top:16px; color:var(--muted); font-size:17px; line-height:1.6; }
+.bundle-compare-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:36px; }
+.bundle-compare-grid article { min-height:190px; padding:24px; border:1px solid var(--sales-line); border-radius:16px; background:#fff; }
+.bundle-compare-grid article.is-highlighted { border-color:var(--blue); background:var(--blue-soft); box-shadow:0 12px 28px rgba(36,87,255,.1); }
+.bundle-compare-grid h3 { margin:0 0 13px; color:var(--navy); font-size:20px; }
+.bundle-compare-grid p { margin:0; color:var(--muted); font-size:15px; line-height:1.55; }
+.bundle-compare-grid strong { display:block; margin-top:24px; color:var(--navy); font-size:14px; line-height:1.45; }
 .bundle-inline-upsell { padding:52px 0 0; background:transparent; }
 .bundle-inline-upsell header { margin-bottom:22px; text-align:left; }
 .bundle-inline-upsell h2 { font-size:clamp(32px,3vw,45px); }
@@ -2040,6 +2050,11 @@ h1 em,h2 em { font-weight:400; }
   .bundle-faq summary { min-height:64px; padding-inline:17px; font-size:15px; }
   .bundle-faq details p { padding:0 52px 21px 17px; font-size:17px; line-height:1.68; }
   .bundle-steps { padding-block:64px 8px; }
+  .bundle-compare { padding-block:58px 64px; }
+  .bundle-compare>header span { font-size:16px; }
+  .bundle-compare-grid { grid-template-columns:1fr; gap:10px; margin-top:24px; }
+  .bundle-compare-grid article { min-height:0; padding:20px; }
+  .bundle-compare-grid strong { margin-top:16px; }
   .bundle-steps header { text-align:left; margin-bottom:28px; }
   .bundle-steps li { padding:22px 20px; }
   .bundle-close h2 { font-size:42px; }

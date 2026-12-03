@@ -40,7 +40,6 @@ const faqs = [
 
 const trustAvatars = [
   ["/assets/testimonial-sarah-v2.webp", ""],
-  ["/assets/testimonial-alex-v2.webp", ""],
   ["/assets/testimonial-david-v2.webp", ""],
 ] as const;
 
@@ -130,6 +129,15 @@ export default function BundlePage() {
           <header><h2>Planners to ace your search</h2></header>
           <BundlePlannerUpsell planners={planners.slice(0, 2).map((planner) => ({ ...planner, cover: planner.slug === "daily-job-search-planner" ? "/assets/planners/daily-job-search-planner-yellow.png" : "/assets/planners/14-day-job-search-sprint-yellow.png" }))} />
         </section>
+      </div>
+    </section>
+
+    <section className="bundle-compare bundle-shell" aria-labelledby="bundle-compare-title">
+      <header><p>Why a system helps</p><h2 id="bundle-compare-title">More useful than another open tab.</h2><span>ChatGPT and YouTube can be helpful. CareerPilot turns that advice into a repeatable application workflow.</span></header>
+      <div className="bundle-compare-grid">
+        <article><h3>ChatGPT</h3><p>Helpful for one-off questions and drafts.</p><strong>Often leaves you deciding what to do next.</strong></article>
+        <article><h3>YouTube</h3><p>Useful for ideas, examples and explanations.</p><strong>Harder to turn into one focused application.</strong></article>
+        <article className="is-highlighted"><h3>CareerPilot bundle</h3><p>Prompts, guides, templates, tracker and a 30-day plan in one flow.</p><strong>Choose a role, tailor an application, track the next action.</strong></article>
       </div>
     </section>
 
