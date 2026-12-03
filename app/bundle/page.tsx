@@ -133,10 +133,10 @@ export default function BundlePage() {
     </section>
 
     <section className="bundle-compare bundle-shell" aria-labelledby="bundle-compare-title">
-      <header><p>Why a system helps</p><h2 id="bundle-compare-title">Free advice gives you ideas. This gives you a next move.</h2><span>ChatGPT and YouTube are useful starting points. CareerPilot connects the decisions, drafts and follow-ups into one practical flow.</span></header>
+      <header><p>Why a system helps</p><h2 id="bundle-compare-title">Free advice gives you ideas. This gives you a next move.</h2><span>Generic AI tools and online career advice are useful starting points. CareerPilot connects the decisions, drafts and follow-ups into one practical flow.</span></header>
       <div className="bundle-compare-grid">
-        <article><span className="bundle-compare-kicker">One-off help</span><h3>ChatGPT</h3><dl><div><dt>You bring</dt><dd>A question, job description or rough draft.</dd></div><div><dt>You leave with</dt><dd>One answer or draft to organise yourself.</dd></div><div><dt>Next move</dt><dd>Decide what to ask and do next.</dd></div></dl></article>
-        <article><span className="bundle-compare-kicker">Scattered learning</span><h3>YouTube</h3><dl><div><dt>You bring</dt><dd>Time to search through advice and examples.</dd></div><div><dt>You leave with</dt><dd>Ideas that may not match your target role.</dd></div><div><dt>Next move</dt><dd>Translate the advice into your own system.</dd></div></dl></article>
+        <article><span className="bundle-compare-kicker">One-off help</span><h3>Generic AI tools</h3><dl><div><dt>You bring</dt><dd>A question, job description or rough draft.</dd></div><div><dt>You leave with</dt><dd>One answer or draft to organise yourself.</dd></div><div><dt>Next move</dt><dd>Decide what to ask and do next.</dd></div></dl></article>
+        <article><span className="bundle-compare-kicker">Scattered learning</span><h3>Online career advice</h3><dl><div><dt>You bring</dt><dd>Time to search through advice and examples.</dd></div><div><dt>You leave with</dt><dd>Ideas that may not match your target role.</dd></div><div><dt>Next move</dt><dd>Translate the advice into your own system.</dd></div></dl></article>
         <article className="is-highlighted"><span className="bundle-compare-kicker">Connected workflow</span><h3>CareerPilot bundle</h3><dl><div><dt>You bring</dt><dd>One realistic role and its job description.</dd></div><div><dt>You leave with</dt><dd>A tailored application, tracker and follow-up plan.</dd></div><div><dt>Next move</dt><dd>Run the next step in the 30-day plan.</dd></div></dl></article>
       </div>
     </section>
