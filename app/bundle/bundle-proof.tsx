@@ -5,9 +5,9 @@ import Image from "next/image";
 import { useOffer } from "../offer-provider";
 
 const reviews = [
-  { name: "Alex M.", photo: "/assets/review-avatar-alex.webp", quote: "Finally, a structured approach to job hunting. The prompts saved me hours." },
-  { name: "Sarah K.", photo: "/assets/review-avatar-sarah.webp", quote: "The resume prompts helped me communicate better." },
-  { name: "David R.", photo: "/assets/review-avatar-david.webp", quote: "I was applying randomly before. Now I actually have a system." },
+  { name: "Arjun M.", photo: "/assets/review-avatar-alex.webp", quote: "Finally, a structured approach to job hunting. The prompts saved me hours." },
+  { name: "Ananya K.", photo: "/assets/review-avatar-sarah.webp", quote: "The resume prompts helped me communicate better." },
+  { name: "Rohan D.", photo: "/assets/review-avatar-david.webp", quote: "I was applying randomly before. Now I actually have a system." },
 ] as const;
 
 const videos = [
