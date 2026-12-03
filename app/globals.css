@@ -2103,6 +2103,7 @@ h1 em,h2 em { font-weight:400; }
 .bundle-product-preview>header p { margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.45; }
 .bundle-preview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
 .bundle-preview-grid figure,.bundle-preview-prompt { min-width:0; margin:0; overflow:hidden; border:1px solid #dbe3f1; border-radius:11px; background:#fff; }
+.bundle-product-preview .bundle-preview-grid figure,.bundle-product-preview .bundle-preview-prompt { align-self:start; height:fit-content; }
 .bundle-preview-grid figure>img { display:block; width:100%; height:174px; object-fit:cover; object-position:top; }
 .bundle-preview-grid figcaption { display:grid; gap:4px; padding:10px; }
 .bundle-preview-grid figcaption strong { color:var(--navy); font-size:12px; line-height:1.25; }
