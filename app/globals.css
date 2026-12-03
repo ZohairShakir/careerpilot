@@ -2000,6 +2000,10 @@ h1 em,h2 em { font-weight:400; }
 .bundle-compare-grid dl>div { padding-top:12px; border-top:1px solid rgba(36,87,255,.12); }
 .bundle-compare-grid dt { color:var(--navy); font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
 .bundle-compare-grid dd { margin:4px 0 0; color:var(--muted); font-size:14px; line-height:1.45; }
+.bundle-compare-grid dd { position:relative; padding-left:22px; }
+.bundle-compare-grid dd::before { position:absolute; left:0; top:1px; color:#8a96aa; font-size:17px; font-weight:700; line-height:1; }
+.bundle-compare-grid .is-negative dd::before { content:"×"; }
+.bundle-compare-grid .is-positive dd::before { content:"✓"; color:var(--blue); }
 .bundle-reviews-heading { max-width:650px; margin-bottom:28px; }
 .bundle-reviews-heading h2 { margin-top:10px; color:var(--navy); font:700 clamp(36px,4vw,54px)/1.04 'DM Sans',sans-serif; letter-spacing:-.05em; }
 .bundle-reviews-heading span { display:block; margin-top:14px; color:var(--muted); font-size:16px; line-height:1.6; }
