@@ -2101,7 +2101,7 @@ h1 em,h2 em { font-weight:400; }
 .bundle-product-preview>header span { color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
 .bundle-product-preview>header h2 { margin-top:7px; color:var(--navy); font:700 23px/1.05 'DM Sans',sans-serif; letter-spacing:-.04em; }
 .bundle-product-preview>header p { margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.45; }
-.bundle-preview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
+.bundle-preview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px; }
 .bundle-preview-grid figure,.bundle-preview-prompt { min-width:0; margin:0; overflow:hidden; border:1px solid #dbe3f1; border-radius:11px; background:#fff; }
 .bundle-product-preview .bundle-preview-grid figure,.bundle-product-preview .bundle-preview-prompt { align-self:start; height:fit-content; }
 .bundle-preview-grid figure>img { display:block; width:100%; height:174px; object-fit:cover; object-position:top; }
@@ -2135,8 +2135,11 @@ h1 em,h2 em { font-weight:400; }
 }
 
 @media (max-width:640px) {
-  .bundle-product-preview .bundle-preview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; overflow:visible; padding-right:0; }
+  .bundle-product-preview .bundle-preview-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; overflow:visible; padding-right:0; }
   .bundle-product-preview .bundle-preview-grid figure { width:100%; }
-  .bundle-product-preview .bundle-preview-grid figure>img { height:190px; max-height:none; padding:8px; object-fit:contain; }
+  .bundle-product-preview .bundle-preview-grid figure>img { height:120px; max-height:none; padding:5px; object-fit:contain; }
+  .bundle-product-preview .bundle-preview-grid figcaption { gap:3px; padding:7px 5px; }
+  .bundle-product-preview .bundle-preview-grid figcaption strong { font-size:10px; }
+  .bundle-product-preview .bundle-preview-grid figcaption span { font-size:9px; line-height:1.25; }
   .bundle-product-preview .bundle-preview-prompt { min-height:0; }
 }
