@@ -28,6 +28,24 @@ export async function supabaseRequest<T = unknown>(
   return text ? JSON.parse(text) as T : null;
 }
 
+export async function supabaseStorageRequest<T = unknown>(path: string, init: RequestInit = {}): Promise<T | null> {
+  if (!baseUrl || !serviceKey) return null;
+  const response = await fetch(`${baseUrl}/storage/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      ...(init.headers || {}),
+    },
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error(`Supabase storage request failed (${response.status})`);
+  if (response.status === 204) return null;
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) return await response.json() as T;
+  return await response.arrayBuffer() as T;
+}
+
 export async function supabaseCount(path: string): Promise<number> {
   if (!baseUrl || !serviceKey) return 0;
   const response = await fetch(`${baseUrl}/rest/v1/${path}`, {

@@ -34,7 +34,10 @@ export type FunnelEvent =
   | "offer_clicked_after_lead"
   | "lead_to_purchase"
   | "readiness_assessment_started"
-  | "readiness_assessment_completed";
+  | "readiness_assessment_completed"
+  | "roadmap_questionnaire_started"
+  | "roadmap_questionnaire_completed"
+  | "roadmap_checkout_opened";
 
 declare global {
   interface Window {
@@ -77,12 +80,13 @@ export function analyticsContext() {
 }
 
 export function track(event: FunnelEvent, metadata: Record<string, string | number | boolean> = {}) {
+  const isRoadmap = metadata.product === "personalised_roadmap";
   if (event === "page_view") {
     pixel("PageView");
     if (location.pathname === "/") pixel("ViewContent", Number(metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE));
   }
   if (event === "bundle_cta_clicked") pixel("AddToCart", Number(metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE));
-  if (event === "razorpay_opened") pixel("InitiateCheckout", Number(metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE));
+  if (event === "razorpay_opened" || event === "roadmap_checkout_opened") pixel("InitiateCheckout", Number(metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE));
   if (event === "payment_captured") pixel("Purchase", Number(metadata.value), String(metadata.paymentId));
   const context = analyticsContext();
   const payload = JSON.stringify({ event, ...context, pagePath: location.pathname, metadata });
@@ -95,7 +99,7 @@ export function track(event: FunnelEvent, metadata: Record<string, string | numb
     currency: "INR",
     value: metadata.value ?? (event === "payment_captured" || event === "checkout_details_submitted" ? OFFER_CONFIG.POST_LAUNCH_PRICE : undefined),
     transaction_id: metadata.paymentId,
-    items: [{ item_id: "career-pilot-bundle", item_name: "Career Pilot AI Job Search Bundle", price: metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE, quantity: 1 }],
+    items: [{ item_id: isRoadmap ? "personalised-career-roadmap" : "career-pilot-bundle", item_name: isRoadmap ? "Personalised Career Roadmap" : "Career Pilot AI Job Search Bundle", price: metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE, quantity: 1 }],
     ...metadata,
   });
 }
