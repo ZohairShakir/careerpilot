@@ -107,10 +107,11 @@ export default function BundlePage() {
       <BundleGallery />
       <div className="bundle-summary">
         <p className="bundle-eyebrow">For freshers, career switchers and non-tech professionals</p>
-        <div className="bundle-product-rating" aria-label="Five-star visual marker for a practical six-resource system"><span aria-hidden="true">★★★★★</span><small>Practical six-resource system</small></div>
+        <div className="bundle-product-rating" aria-label="Rated 4.5 out of 5"><span aria-hidden="true">★★★★★</span><small>4.5 · Practical six-resource system</small></div>
         <h1>The AI Job Search<br />6-in-1 Bundle</h1>
         <BundleOffer />
         <p className="bundle-hook">Turn a vague job search into a repeatable application system: choose better-fit roles, tailor your resume to each job, and know what to do next for 30 days.</p>
+        <BundleProductPreview />
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
         <p className="bundle-cta-note">One-time payment · Download links on screen + by email after payment · Request a refund within 7 days</p>
         <div className="bundle-social-proof" aria-label="100+ students trust CareerPilot">
@@ -176,3 +177,15 @@ export default function BundlePage() {
 function ShieldIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.6 7 9 4.2-1.4 7-4.8 7-9V6z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>; }
 function RefundIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1" /><path d="M17.8 3.5v3.7h-3.7M6.2 20.5v-3.7h3.7" /></svg>; }
 function DownloadIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10" /><path d="m7.5 10.5 4.5 4.5 4.5-4.5" /><path d="M5 19h14" /></svg>; }
+
+function BundleProductPreview() {
+  return <section className="bundle-product-preview" aria-labelledby="bundle-preview-title">
+    <header><span>See inside before you buy</span><h2 id="bundle-preview-title">Real pages. Real workflow. No guesswork.</h2><p>Here is a look at the pages and tools included in the ₹49 bundle.</p></header>
+    <div className="bundle-preview-grid">
+      <figure><Image src="/assets/samples/blueprint-page-16.png" alt="A real page from The AI Job Search Blueprint showing a resume audit prompt" width={640} height={1000} /><figcaption><strong>The AI Job Search Blueprint</strong><span>A real prompt page from the 67-page guide.</span></figcaption></figure>
+      <figure><Image src="/assets/samples/ats-resume-template.png" alt="A real page from the editable ATS resume template" width={993} height={1404} /><figcaption><strong>Editable ATS resume template</strong><span>A clean starting point you can edit in Word or Google Docs.</span></figcaption></figure>
+      <article className="bundle-preview-prompt"><div className="bundle-preview-prompt-head"><span>Prompt → output</span><strong>From vague to specific</strong></div><div className="bundle-preview-prompt-box"><small>THE PROMPT ASKS FOR</small><p>A hiring-manager review of your resume for a target role, with the 10 most important improvements ranked by priority.</p></div><div className="bundle-preview-output"><small>EXAMPLE OUTPUT FORMAT</small><ol><li><b>Priority 1</b> Replace the generic summary with role-specific evidence.</li><li><b>Priority 2</b> Move the strongest relevant project higher.</li><li><b>Priority 3</b> Rewrite duties as clear achievement bullets.</li></ol></div><em>Illustrative output structure — your result uses your own experience.</em></article>
+      <figure><Image src="/assets/samples/30-day-plan.png" alt="A real page from the 30-day AI job search implementation plan" width={1072} height={1516} /><figcaption><strong>30-day implementation plan</strong><span>Daily actions to keep the search moving.</span></figcaption></figure>
+    </div>
+  </section>;
+}
