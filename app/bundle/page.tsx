@@ -180,7 +180,7 @@ export default function BundlePage() {
       </div>
       <div className="bundle-application-footer">
         <p><strong>You bring your experience.</strong> CareerPilot helps you present it better.</p>
-        <PurchaseButton label="Get the complete bundle — ₹49" placement="bundle_application_example" />
+        <PurchaseButton label="Get the complete bundle" placement="bundle_application_example" />
       </div>
     </section>
 
