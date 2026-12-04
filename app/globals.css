@@ -1987,6 +1987,34 @@ h1 em,h2 em { font-weight:400; }
 .bundle-planner-add:focus-visible { outline:3px solid rgba(36,87,255,.28); outline-offset:3px; }
 .bundle-after-upsell-testimonials { padding-block:0 88px; }
 .bundle-after-upsell-testimonials .bundle-reviews { max-width:980px; margin:0 auto; }
+.bundle-application-example { padding-block:0 92px; }
+.bundle-application-example-heading { max-width:760px; margin-bottom:30px; }
+.bundle-application-example-heading>p { margin:0; color:var(--blue); font-size:11px; font-weight:800; letter-spacing:.14em; line-height:1.2; text-transform:uppercase; }
+.bundle-application-example-heading h2 { margin:10px 0 0; color:var(--navy); font:700 clamp(34px,4vw,56px)/1.03 'DM Sans',sans-serif; letter-spacing:-.05em; }
+.bundle-application-example-heading span { display:block; max-width:650px; margin-top:16px; color:var(--muted); font-size:17px; line-height:1.6; }
+.bundle-application-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.bundle-application-step { min-height:240px; display:flex; flex-direction:column; padding:24px; border:1px solid var(--sales-line); border-radius:17px; background:#fff; }
+.bundle-application-step-label { display:flex; align-items:center; gap:12px; color:var(--navy); }
+.bundle-application-step-label b { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:var(--blue); color:#fff; font-size:12px; }
+.bundle-application-step-label span { font-size:18px; font-weight:800; line-height:1.2; }
+.bundle-application-step>p { margin:22px 0 10px; color:var(--muted); font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+.bundle-application-step blockquote { margin:0; color:var(--navy); font-size:20px; font-weight:600; line-height:1.45; }
+.bundle-application-step-start { background:var(--navy); border-color:var(--navy); }
+.bundle-application-step-start .bundle-application-step-label,.bundle-application-step-start blockquote { color:#fff; }
+.bundle-application-step-start>p { color:#b9c6e2; }
+.bundle-application-step-before { background:#fffaf1; }
+.bundle-application-step-after { background:var(--blue-soft); border-color:#c8d6ff; }
+.bundle-application-step-after blockquote { color:#183eaf; }
+.bundle-application-step-help { background:#f4f7ef; border-color:#d7e3cf; }
+.bundle-application-step-help>p { margin-bottom:16px; color:var(--navy); font-size:16px; font-weight:600; letter-spacing:0; line-height:1.5; text-transform:none; }
+.bundle-application-step-help ul { display:grid; gap:13px; margin:0; padding:0; list-style:none; }
+.bundle-application-step-help li { display:grid; gap:3px; padding-left:22px; position:relative; color:var(--navy); }
+.bundle-application-step-help li::before { content:"✓"; position:absolute; left:0; color:var(--blue); font-weight:900; }
+.bundle-application-step-help li strong { font-size:14px; line-height:1.3; }
+.bundle-application-step-help li span { color:var(--muted); font-size:13px; line-height:1.4; }
+.bundle-application-footer { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:20px; padding:22px 24px; border-radius:16px; background:var(--blue-soft); }
+.bundle-application-footer p { margin:0; color:var(--navy); font-size:17px; line-height:1.45; }
+.bundle-application-footer .buy-button { min-height:52px; flex:0 0 auto; border-radius:12px; background:var(--blue); box-shadow:0 10px 22px rgba(36,87,255,.18); }
 .bundle-compare { padding-block:76px 88px; }
 .bundle-compare>header { max-width:700px; }
 .bundle-compare>header h2 { margin-top:10px; color:var(--navy); font:700 clamp(37px,4.3vw,58px)/1.02 'DM Sans',sans-serif; letter-spacing:-.05em; }
@@ -2081,6 +2109,13 @@ h1 em,h2 em { font-weight:400; }
   .bundle-compare>header span { font-size:16px; }
   .bundle-compare-grid { grid-template-columns:1fr; gap:10px; margin-top:24px; }
   .bundle-compare-grid article { min-height:0; padding:20px; }
+  .bundle-application-example { padding-block:0 64px; }
+  .bundle-application-example-heading span { font-size:16px; }
+  .bundle-application-steps { grid-template-columns:1fr; gap:10px; }
+  .bundle-application-step { min-height:0; padding:20px; }
+  .bundle-application-step blockquote { font-size:18px; }
+  .bundle-application-footer { align-items:stretch; flex-direction:column; gap:16px; padding:19px; }
+  .bundle-application-footer .buy-button { width:100%; }
   .bundle-reviews-heading { margin-bottom:22px; }
   .bundle-review-grid { grid-template-columns:1fr; gap:10px; }
   .bundle-review-grid .bundle-review-card { min-height:0; padding:20px; }

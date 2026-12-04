@@ -146,6 +146,44 @@ export default function BundlePage() {
 
     <div className="bundle-after-upsell-testimonials bundle-shell"><BundleReviews /></div>
 
+    <section className="bundle-application-example bundle-shell" aria-labelledby="bundle-application-example-title">
+      <header className="bundle-application-example-heading">
+        <p>From a basic resume to a better application.</p>
+        <h2 id="bundle-application-example-title">You don’t need more job-search advice. You need to know what to actually do with it.</h2>
+        <span>Here’s a simple example of how CareerPilot helps you approach a job application differently.</span>
+      </header>
+      <div className="bundle-application-steps">
+        <article className="bundle-application-step bundle-application-step-start">
+          <div className="bundle-application-step-label"><b>01</b><span>Start with the job</span></div>
+          <p>Junior Data Analyst · Job requirement</p>
+          <blockquote>“Proficiency in Microsoft Excel, data cleaning and reporting.”</blockquote>
+        </article>
+        <article className="bundle-application-step bundle-application-step-before">
+          <div className="bundle-application-step-label"><b>02</b><span>Your starting point</span></div>
+          <p>An ordinary resume bullet</p>
+          <blockquote>“Worked with Excel and analysed data.”</blockquote>
+        </article>
+        <article className="bundle-application-step bundle-application-step-after">
+          <div className="bundle-application-step-label"><b>03</b><span>Make your experience count</span></div>
+          <p>An improved, more relevant version</p>
+          <blockquote>“Used Microsoft Excel to organise datasets, perform data cleaning and support data analysis for clearer reporting.”</blockquote>
+        </article>
+        <article className="bundle-application-step bundle-application-step-help">
+          <div className="bundle-application-step-label"><b>04</b><span>Here’s how CareerPilot helps</span></div>
+          <p>You don’t have to figure this out alone.</p>
+          <ul>
+            <li><strong>AI Job Search Blueprint</strong><span>Identify relevant skills and tailor your application.</span></li>
+            <li><strong>Ready-to-use AI prompts</strong><span>Improve your resume using your actual experience.</span></li>
+            <li><strong>Quick Start Application Guide</strong><span>Follow a structured process instead of staring at a blank document.</span></li>
+          </ul>
+        </article>
+      </div>
+      <div className="bundle-application-footer">
+        <p><strong>You bring your experience.</strong> CareerPilot helps you present it better.</p>
+        <PurchaseButton label="Get the complete bundle — ₹49" placement="bundle_application_example" />
+      </div>
+    </section>
+
     <section className="bundle-included" aria-labelledby="bundle-inside-title">
       <div className="bundle-shell">
         <header>
