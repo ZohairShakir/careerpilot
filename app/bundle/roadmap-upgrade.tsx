@@ -46,6 +46,7 @@ export default function RoadmapUpgrade() {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !loading) setOpen(false); };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    document.querySelector<HTMLInputElement>('input[name="discountCode"]')?.removeAttribute("placeholder");
     void loadCheckout().catch(() => undefined);
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open, loading]);
