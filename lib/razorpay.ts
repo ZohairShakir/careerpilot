@@ -70,21 +70,21 @@ export function verifyWebhook(rawBody: string, signature: string) {
   return Boolean(secret && equalSignature(crypto.createHmac("sha256",secret).update(rawBody).digest("hex"),signature));
 }
 
-export async function createRoadmapOrder(name: string, email: string, roadmapId: string, reference: string) {
+export async function createRoadmapOrder(name: string, email: string, roadmapId: string, reference: string, amount = 19900, discountCode: string | null = null) {
   const response = await fetch(`${API}/orders`, {
     method: "POST",
     headers: { Authorization: authHeader(), "Content-Type": "application/json" },
     body: JSON.stringify({
-      amount: 19900,
+      amount,
       currency: "INR",
       receipt: `cpr_${roadmapId.replaceAll("-", "").slice(0, 24)}`,
-      notes: { name, email, product: "careerpilot-personalised-roadmap", roadmap_id: roadmapId, order_reference: reference },
+      notes: { name, email, product: "careerpilot-personalised-roadmap", roadmap_id: roadmapId, order_reference: reference, ...(discountCode ? { discount_code: discountCode } : {}) },
     }),
     cache: "no-store",
   });
   if (!response.ok) throw new Error("Could not create roadmap Razorpay order");
   const order = await response.json() as { id: string; amount: number; currency: string };
-  if (order.amount !== 19900 || order.currency !== "INR") throw new Error("Unexpected roadmap order amount");
+  if (order.amount !== amount || order.currency !== "INR") throw new Error("Unexpected roadmap order amount");
   return order;
 }
 
@@ -92,10 +92,11 @@ export async function capturedRoadmapPayment(paymentId: string, expectedOrderId?
   const response = await fetch(`${API}/payments/${encodeURIComponent(paymentId)}`, { headers: { Authorization: authHeader() }, cache: "no-store" });
   if (!response.ok) throw new Error("Could not fetch roadmap payment confirmation");
   const payment = await response.json() as { status?: string; amount?: number; currency?: string; order_id?: string; email?: string };
-  if (payment.status !== "captured" || payment.currency !== "INR" || payment.amount !== 19900 || !payment.order_id || (expectedOrderId && payment.order_id !== expectedOrderId)) return null;
+  if (payment.status !== "captured" || payment.currency !== "INR" || ![9950, 19900].includes(payment.amount || 0) || !payment.order_id || (expectedOrderId && payment.order_id !== expectedOrderId)) return null;
   const orderResponse = await fetch(`${API}/orders/${encodeURIComponent(payment.order_id)}`, { headers: { Authorization: authHeader() }, cache: "no-store" });
   if (!orderResponse.ok) throw new Error("Could not verify roadmap order");
   const order = await orderResponse.json() as { amount: number; currency: string; notes?: Record<string, string> };
-  if (order.amount !== 19900 || order.currency !== "INR" || order.notes?.product !== "careerpilot-personalised-roadmap") return null;
-  return { amount: payment.amount, currency: payment.currency, orderId: payment.order_id, paymentId, name: order.notes?.name || null, email: order.notes?.email || payment.email || null, roadmapId: order.notes?.roadmap_id || null, reference: order.notes?.order_reference || null };
+  const expectedAmount = order.notes?.discount_code === "SANJEEV50" ? 9950 : 19900;
+  if (order.amount !== expectedAmount || payment.amount !== expectedAmount || order.currency !== "INR" || order.notes?.product !== "careerpilot-personalised-roadmap") return null;
+  return { amount: payment.amount, currency: payment.currency, orderId: payment.order_id, paymentId, name: order.notes?.name || null, email: order.notes?.email || payment.email || null, roadmapId: order.notes?.roadmap_id || null, reference: order.notes?.order_reference || null, discountCode: order.notes?.discount_code || null };
 }

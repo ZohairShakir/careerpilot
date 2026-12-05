@@ -29,6 +29,8 @@ export type RoadmapOrder = {
   razorpay_order_id: string;
   razorpay_payment_id: string | null;
   amount: number;
+  discount_code: string | null;
+  discount_amount: number;
   currency: string;
   status: "pending_payment" | "paid" | "in_progress" | "completed" | "delivered";
   deliverable_path: string | null;
