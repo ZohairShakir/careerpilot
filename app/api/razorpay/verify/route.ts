@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { offerRpc } from "../../../../lib/launch-offer";
 import { deliverVerifiedPurchase } from "../../../../lib/purchase-delivery";
+import { sendPurchaseWelcome } from "../../../../lib/purchase-welcome";
 import { capturedPayment, verifyPaymentSignature } from "../../../../lib/razorpay";
 import { createPurchaseReceipt, RECEIPT_COOKIE } from "../../../../lib/purchase-receipt";
 import { downloadProductsForItems } from "../../../../lib/checkout-cart";
@@ -31,6 +32,11 @@ export async function POST(request: Request) {
       emailDelivery = delivery.status;
     } catch (error) {
       console.error("Verified purchase email is pending", error instanceof Error ? error.message : error);
+    }
+    try {
+      await sendPurchaseWelcome({ paymentId, name: payment.name, email: payment.email });
+    } catch (error) {
+      console.error("Founder welcome email is pending", error instanceof Error ? error.message : error);
     }
     const expiresAt = Date.now() + 15 * 60 * 1000;
     const response = NextResponse.json({ emailDelivery, thankYouUrl: "/thank-you" });
