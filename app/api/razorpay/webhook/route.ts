@@ -1,10 +1,13 @@
 import crypto from "node:crypto";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { capturedPayment, verifyWebhook } from "../../../../lib/razorpay";
 import { offerRpc } from "../../../../lib/launch-offer";
 import { deliverVerifiedPurchase } from "../../../../lib/purchase-delivery";
 import { sendPurchaseWelcome } from "../../../../lib/purchase-welcome";
 import { supabaseRequest } from "../../../../lib/supabase";
+
+export const maxDuration = 15;
+
 export async function POST(request: Request) {
   const rawBody = await request.text();
   if (!verifyWebhook(rawBody,request.headers.get("x-razorpay-signature") || "")) return NextResponse.json({ error:"Invalid signature" }, { status:400 });
@@ -18,12 +21,15 @@ export async function POST(request: Request) {
       // Commit before acknowledging. DB failures return 503 for gateway retries.
       await offerRpc("record_launch_capture", { p_reservation_id:payment.reservationId,p_order_id:payment.orderId,p_payment_id:entity.id,p_amount:payment.amount,p_email:payment.email,
         p_event_id:request.headers.get("x-razorpay-event-id") || webhook.id || crypto.createHash("sha256").update(rawBody).digest("hex"),p_event_type:webhook.event,p_payload:webhook });
-      const [delivery, welcome] = await Promise.allSettled([
-        deliverVerifiedPurchase({ paymentId:entity.id,orderId:payment.orderId,amount:payment.amount,priceTier:payment.priceTier,name:payment.name,email:payment.email,requestUrl:request.url,items:payment.items }),
-        sendPurchaseWelcome({ paymentId:entity.id,name:payment.name,email:payment.email }),
-      ]);
-      if (welcome.status === "rejected") console.error("Founder welcome email is pending", welcome.reason);
-      if (delivery.status === "rejected" || (delivery.status === "fulfilled" && delivery.value.status === "processing") || welcome.status === "rejected") throw new Error("Verified purchase emails are still pending");
+      after(async () => {
+        const [delivery, welcome] = await Promise.allSettled([
+          deliverVerifiedPurchase({ paymentId:entity.id,orderId:payment.orderId,amount:payment.amount,priceTier:payment.priceTier,name:payment.name,email:payment.email,requestUrl:request.url,items:payment.items }),
+          sendPurchaseWelcome({ paymentId:entity.id,name:payment.name,email:payment.email }),
+        ]);
+        if (delivery.status === "rejected") console.error("Verified purchase email is pending", delivery.reason);
+        else if (delivery.value.status === "processing") console.warn("Verified purchase email is still processing", entity.id);
+        if (welcome.status === "rejected") console.error("Founder welcome email is pending", welcome.reason);
+      });
     } else if (webhook.event === "payment.failed" && entity?.order_id) {
       await supabaseRequest(`checkout_attempts?razorpay_order_id=eq.${encodeURIComponent(entity.order_id)}&status=neq.captured`, { method:"PATCH",body:JSON.stringify({ status:"failed",updated_at:new Date().toISOString() }) });
     }
