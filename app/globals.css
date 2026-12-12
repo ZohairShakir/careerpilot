@@ -2291,10 +2291,11 @@ h1 em,h2 em { font-weight:400; }
 .resource-nav .nav-learning-menu { width:270px; }
 .nav-start-link { min-height:38px; display:flex; align-items:center; gap:12px; padding:0 17px; margin-right:9px; border-radius:999px; background:#2457ff; color:#fff; font-size:12px; font-weight:700; white-space:nowrap; }
 .nav-start-link:hover { background:#183fc5; }
-.resource-nav--overlay { z-index:101; border-color:rgba(255,255,255,.32); background:rgba(35,41,49,.29); box-shadow:0 16px 44px rgba(0,0,0,.13); }
-.resource-nav--overlay .wordmark,.resource-nav--overlay nav.site-nav-links>a,.resource-nav--overlay .nav-explore>button,.resource-nav--overlay .nav-icon-button { color:#fff; }
-.resource-nav--overlay nav.site-nav-links>a:hover,.resource-nav--overlay .nav-explore>button:hover { color:#dce5ff; }
-.resource-nav--overlay .nav-cart-badge { border-color:#fff; }
+.resource-nav--overlay { z-index:101; border-color:rgba(255,255,255,.65); background:rgba(238,243,255,.89); box-shadow:0 16px 44px rgba(10,22,51,.16); }
+.resource-nav--overlay .wordmark { color:#2457ff; }
+.resource-nav--overlay nav.site-nav-links>a,.resource-nav--overlay .nav-explore>button,.resource-nav--overlay .nav-icon-button { color:#0a1633; }
+.resource-nav--overlay nav.site-nav-links>a:hover,.resource-nav--overlay .nav-explore>button:hover { color:#2457ff; }
+.resource-nav--overlay .nav-cart-badge { border-color:#eef3ff; }
 .resource-nav--overlay .nav-start-link { display:none; }
 
 .brand-home { overflow:hidden; background:#fff; }
@@ -2311,8 +2312,8 @@ h1 em,h2 em { font-weight:400; }
 .brand-hero-content { width:min(100% - 48px,900px); display:grid; justify-items:center; gap:38px; margin:auto; padding:35px 0 75px; text-align:center; text-shadow:0 2px 25px rgba(0,0,0,.18); }
 .brand-hero h1 { display:flex; align-items:center; justify-content:center; gap:16px; margin:0; color:#fff; font:400 clamp(82px,10vw,166px)/.9 'Instrument Serif',serif; letter-spacing:-.075em; }
 .brand-hero h1 span { margin-top:10px; font:400 clamp(42px,5vw,72px)/1 Georgia,serif; }
-.brand-hero-cta { min-height:58px; display:inline-flex; align-items:center; justify-content:center; gap:35px; padding:0 29px; border:1px solid #fff; border-radius:999px; background:#fff; color:#0a1633; font-size:14px; font-weight:700; text-shadow:none; transition:transform .2s,background .2s; }
-.brand-hero-cta:hover { transform:translateY(-3px); background:#eef3ff; }
+.brand-hero-cta { min-height:58px; display:inline-flex; align-items:center; justify-content:center; gap:35px; padding:0 29px; border:1px solid #ffa62b; border-radius:999px; background:#ffa62b; color:#0a1633; font-size:14px; font-weight:800; text-shadow:none; box-shadow:0 12px 28px rgba(10,22,51,.25); transition:transform .2s,background .2s; }
+.brand-hero-cta:hover { transform:translateY(-3px); background:#ff9410; }
 
 .brand-intro { min-height:790px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:center; gap:80px; padding-top:110px; padding-bottom:110px; background:#f5f2eb; }
 .brand-intro-copy { max-width:580px; }
@@ -2373,7 +2374,7 @@ h1 em,h2 em { font-weight:400; }
   .resource-nav { width:min(680px,calc(100% - 32px)); height:60px; margin:12px auto; padding:0 12px; }
   .resource-nav .wordmark { font-size:28px; }
   .resource-nav .nav-start-link { display:none; }
-  .resource-nav--overlay .nav-mobile-toggle { border-color:rgba(255,255,255,.46); background:rgba(255,255,255,.1); color:#fff; }
+  .resource-nav--overlay .nav-mobile-toggle { border-color:rgba(36,87,255,.2); background:rgba(255,255,255,.75); color:#2457ff; }
   .resource-nav .nav-mobile-panel { border-radius:20px; }
   .brand-hero { min-height:650px; height:100svh; }
   .brand-contents { grid-template-columns:1fr; }
