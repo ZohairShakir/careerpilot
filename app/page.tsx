@@ -28,7 +28,18 @@ export default function Home() {
       <div className="brand-hero-shade" aria-hidden="true" />
       <ResourceHeader variant="overlay" />
       <div className="brand-hero-content">
-        <h1 id="brand-hero-title"><span aria-hidden="true">✦</span>careerpilot</h1>
+        <h1 id="brand-hero-title" className="brand-visually-hidden">The CareerPilot AI Job Search Blueprint</h1>
+        <div className="brand-book-stage" role="img" aria-label="A three-dimensional CareerPilot Blueprint book rotating to show its cover, spine, and back">
+          <span className="brand-book-floor-shadow" aria-hidden="true" />
+          <div className="brand-book" aria-hidden="true">
+            <div className="brand-book-face brand-book-front"><Image src="/assets/book-cover.jpeg" alt="" width={1054} height={1492} sizes="(max-width: 700px) 220px, 320px" priority /></div>
+            <div className="brand-book-face brand-book-back" />
+            <div className="brand-book-face brand-book-spine" />
+            <div className="brand-book-face brand-book-pages" />
+            <div className="brand-book-face brand-book-top" />
+            <div className="brand-book-face brand-book-bottom" />
+          </div>
+        </div>
         <Link className="brand-hero-cta" href="/bundle">Explore the bundle <span aria-hidden="true">↗</span></Link>
       </div>
     </section>
