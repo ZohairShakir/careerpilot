@@ -10,6 +10,7 @@ export const products = {
   tracker: { filename: "Career-Pilot-Job-Application-Tracker.pdf", downloadName: "Career-Pilot-Job-Application-Tracker.pdf", contentType: "application/pdf" },
   dailyJobSearchPlanner: { filename: "Career-Pilot-Daily-Job-Search-Planner.pdf", downloadName: "Career-Pilot-Daily-Job-Search-Planner.pdf", contentType: "application/pdf" },
   "14DayJobSearchSprint": { filename: "Career-Pilot-14-Day-Job-Search-Sprint.pdf", downloadName: "Career-Pilot-14-Day-Job-Search-Sprint.pdf", contentType: "application/pdf" },
+  interviewPreparationPlanner: { filename: "Career-Pilot-Interview-Preparation-Planner.pdf", downloadName: "Career-Pilot-Interview-Preparation-Planner.pdf", contentType: "application/pdf" },
 } as const;
 
 export type ProductId = keyof typeof products;

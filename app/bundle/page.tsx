@@ -220,7 +220,7 @@ function DownloadIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><pa
 
 function BundleProductPreview() {
   return <section className="bundle-product-preview" aria-labelledby="bundle-preview-title">
-    <header><span>See inside before you buy</span><h2 id="bundle-preview-title">Real pages. Real workflow. No guesswork.</h2><p>Here is a look at the pages and tools included in the ₹49 bundle.</p></header>
+    <header><span>See inside before you buy</span><h2 id="bundle-preview-title">Real pages. Real workflow. No guesswork.</h2><p>Here is a look at the pages and tools included in the ₹149 bundle.</p></header>
     <div className="bundle-preview-grid">
       <figure><Image src="/assets/samples/blueprint-page-16.png" alt="A real page from The AI Job Search Blueprint showing a resume audit prompt" width={640} height={1000} /><figcaption><strong>The AI Job Search Blueprint</strong><span>A real prompt page from the 67-page guide.</span></figcaption></figure>
       <figure><Image src="/assets/samples/ats-resume-template.png" alt="A real page from the editable ATS resume template" width={993} height={1404} /><figcaption><strong>Editable ATS resume template</strong><span>A clean starting point you can edit in Word or Google Docs.</span></figcaption></figure>

@@ -1,8 +1,9 @@
 import { products, type ProductId } from "./downloads";
 import { getPlanner } from "./planners";
+import { GIFT_UNLOCK_PRICE } from "./cart-state";
 
 export type CheckoutItem = {
-  kind: "bundle" | "planner";
+  kind: "bundle" | "planner" | "gift";
   slug?: string;
   title: string;
   price: number;
@@ -27,6 +28,9 @@ export function buildCheckoutItems(bundlePrice: number, plannerSlugs: string[] =
     const planner = getPlanner(slug);
     const downloadProduct = plannerProductBySlug[slug];
     if (planner && downloadProduct) items.push({ kind: "planner", slug, title: planner.title, price: planner.price, downloadProduct });
+  }
+  if (items.reduce((total, item) => total + item.price, 0) >= GIFT_UNLOCK_PRICE) {
+    items.push({ kind: "gift", title: "Interview Preparation Planner", price: 0, downloadProduct: "interviewPreparationPlanner" });
   }
   return items;
 }

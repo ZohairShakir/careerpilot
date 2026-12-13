@@ -39,7 +39,7 @@ export default function Home() {
       <div className="brand-intro-copy">
         <p className="brand-index">01 / THE BUNDLE</p>
         <h2 id="intro-title">One application.<br /><em>Start to finish.</em></h2>
-        <p>The ₹49 CareerPilot bundle brings the search into one place: decide which roles to target, tailor your résumé, send a stronger application, and keep track of what happens next.</p>
+        <p>The ₹149 CareerPilot bundle brings the search into one place: decide which roles to target, tailor your résumé, send a stronger application, and keep track of what happens next.</p>
         <Link className="brand-inline-link" href="/bundle">See the bundle <span aria-hidden="true">↗</span></Link>
       </div>
       <div className="brand-intro-art"><Image src="/assets/ai-job-search-blueprint-orange.webp" alt="The AI Job Search Blueprint cover from the CareerPilot bundle" width={1254} height={1254} sizes="(max-width: 800px) 100vw, 48vw" /></div>
