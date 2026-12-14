@@ -109,10 +109,10 @@ export default function BundlePage() {
       <div className="bundle-summary">
         <p className="bundle-eyebrow">For freshers, career switchers and non-tech professionals</p>
         <div className="bundle-product-rating" aria-label="Rated 4.5 out of 5"><span aria-hidden="true">★★★★★</span><small>4.5 · Practical six-resource system</small></div>
-        <h1>The AI Job Search<br />6-in-1 Bundle</h1>
-        <BundleOffer />
+        <h1>The AI Job Search<br /><span>Bundle.</span></h1>
+        <p className="bundle-subtitle">Six practical resources. One clearer path to your next role.</p>
         <p className="bundle-hook">Turn a vague job search into a repeatable application system: choose better-fit roles, tailor your resume to each job, and know what to do next for 30 days.</p>
-        <BundleProductPreview />
+        <BundleOffer />
         <PurchaseButton className="bundle-primary-cta" label="Get instant access" placement="bundle_product" />
         <RoadmapUpgrade />
         <p className="bundle-cta-note">One-time payment · Download links on screen + by email after payment · Request a refund within 7 days</p>
@@ -127,6 +127,7 @@ export default function BundlePage() {
           <li><RefundIcon /><span><b>7-day refund</b><small>Request by email within 7 days</small></span></li>
           <li><DownloadIcon /><span><b>Instant downloads</b><small>Links on screen + by email</small></span></li>
         </ul>
+        <BundleProductPreview />
         <BundleVideos />
         <section className="bundle-more-for-you bundle-inline-upsell" aria-label="More CareerPilot planners">
           <header><h2>Planners to ace your search</h2></header>

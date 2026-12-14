@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ResourceFooter, ResourceHeader } from "./site-chrome";
-import { RotatingBook } from "./rotating-book";
 
 const resources = [
   { number: "01", title: "AI Job Search Blueprint", detail: "A 67-page guide with 50 prompts for choosing roles, improving your résumé, and preparing to interview." },
@@ -24,29 +23,33 @@ const homeSchema = { "@context": "https://schema.org", "@graph": [
 export default function Home() {
   return <main className="brand-home">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }} />
+    <ResourceHeader />
     <section className="brand-hero" aria-labelledby="brand-hero-title">
       <picture className="brand-hero-picture"><source media="(max-width: 700px)" srcSet="/assets/careerpilot-home-hero-mobile.webp" /><img src="/assets/careerpilot-home-hero-desktop.webp" alt="Young Indian professionals walking through a sunlit campus corridor" fetchPriority="high" /></picture>
       <div className="brand-hero-shade" aria-hidden="true" />
-      <ResourceHeader variant="overlay" />
       <div className="brand-hero-content">
-        <h1 id="brand-hero-title" className="brand-visually-hidden">The CareerPilot AI Job Search Blueprint</h1>
-        <RotatingBook />
-        <Link className="brand-hero-cta" href="/bundle">Explore the bundle <span aria-hidden="true">↗</span></Link>
+        <h1 id="brand-hero-title">A clearer way to<br />move forward.</h1>
+        <p>Check your job fit, sharpen your application, and build real skills for what comes next.</p>
+        <div className="brand-hero-actions"><Link className="brand-hero-cta" href="/job-fit-check">Check my job fit — free <span aria-hidden="true">↗</span></Link><a className="brand-hero-secondary" href="#careerpilot-books">Explore the books ↓</a></div>
       </div>
     </section>
 
-    <section className="brand-intro brand-section" aria-labelledby="intro-title">
-      <div className="brand-intro-copy">
-        <p className="brand-index">01 / THE BUNDLE</p>
-        <h2 id="intro-title">One application.<br /><em>Start to finish.</em></h2>
-        <p>The ₹149 CareerPilot bundle brings the search into one place: decide which roles to target, tailor your résumé, send a stronger application, and keep track of what happens next.</p>
-        <Link className="brand-inline-link" href="/bundle">See the bundle <span aria-hidden="true">↗</span></Link>
+    <section className="brand-books brand-section" id="careerpilot-books" aria-labelledby="brand-books-title">
+      <h2 id="brand-books-title">Two books. <em>More ways forward.</em></h2>
+      <div className="brand-books-grid">
+        <article className="brand-book-feature">
+          <div className="brand-book-feature-art brand-book-feature-art--orange"><Image src="/assets/ai-job-search-blueprint-orange.webp" alt="CareerPilot AI Job Search Blueprint cover" width={1254} height={1254} sizes="(max-width: 700px) 90vw, 30vw" /></div>
+          <div className="brand-book-feature-copy"><span>JOB SEARCH</span><h3>AI Job Search<br />Blueprint</h3><p>Build a clearer target, tailor each application, and keep your search moving with one connected system.</p><Link href="/bundle">Explore job search <span aria-hidden="true">↗</span></Link></div>
+        </article>
+        <article className="brand-book-feature">
+          <div className="brand-book-feature-art"><Image src="/assets/beyond-the-prompt-front-mockup.png" alt="Beyond the Prompt Generative AI book cover" width={1254} height={1254} sizes="(max-width: 700px) 90vw, 30vw" /></div>
+          <div className="brand-book-feature-copy"><span>GENERATIVE AI</span><h3>Beyond the<br />Prompt</h3><p>Understand the ideas behind Generative AI, use the tools well, and explore what you can build.</p><Link href="/beyond-the-prompt">Explore Generative AI <span aria-hidden="true">↗</span></Link></div>
+        </article>
       </div>
-      <div className="brand-intro-art"><Image src="/assets/ai-job-search-blueprint-orange.webp" alt="The AI Job Search Blueprint cover from the CareerPilot bundle" width={1254} height={1254} sizes="(max-width: 800px) 100vw, 48vw" /></div>
     </section>
 
     <section className="brand-contents brand-section" aria-labelledby="contents-title">
-      <div className="brand-contents-heading"><p className="brand-index">02 / WHAT'S INCLUDED</p><h2 id="contents-title">Six files.<br /><em>One working system.</em></h2><p>All six resources arrive together as a downloadable ZIP after purchase.</p></div>
+      <div className="brand-contents-heading"><p className="brand-index">INSIDE THE JOB SEARCH BUNDLE</p><h2 id="contents-title">Six files.<br /><em>One working system.</em></h2><p>All six resources arrive together as a downloadable ZIP after purchase.</p></div>
       <ol className="brand-resource-list">{resources.map((resource) => <li key={resource.number}><span>{resource.number}</span><div><h3>{resource.title}</h3><p>{resource.detail}</p></div></li>)}</ol>
     </section>
 
