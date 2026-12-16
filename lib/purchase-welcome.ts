@@ -1,5 +1,5 @@
 const RESEND_API = "https://api.resend.com/emails";
-const ROADMAP_URL = "https://www.careerpilot.store/bundle#personalised-roadmap";
+const ROADMAP_URL = "https://www.careerpilot.store/bundles/job-search#personalised-roadmap";
 
 type WelcomePurchase = {
   paymentId: string;
