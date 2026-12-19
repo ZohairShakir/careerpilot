@@ -11,6 +11,7 @@ export const products = {
   dailyJobSearchPlanner: { filename: "Career-Pilot-Daily-Job-Search-Planner.pdf", downloadName: "Career-Pilot-Daily-Job-Search-Planner.pdf", contentType: "application/pdf" },
   "14DayJobSearchSprint": { filename: "Career-Pilot-14-Day-Job-Search-Sprint.pdf", downloadName: "Career-Pilot-14-Day-Job-Search-Sprint.pdf", contentType: "application/pdf" },
   interviewPreparationPlanner: { filename: "Career-Pilot-Interview-Preparation-Planner.pdf", downloadName: "Career-Pilot-Interview-Preparation-Planner.pdf", contentType: "application/pdf" },
+  beyondThePrompt: { storagePath: "paid-books/beyond-the-prompt.pdf", downloadName: "Beyond-the-Prompt.pdf", contentType: "application/pdf" },
 } as const;
 
 export type ProductId = keyof typeof products;

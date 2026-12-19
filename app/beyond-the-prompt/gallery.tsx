@@ -5,8 +5,8 @@ import { useState } from "react";
 
 const images = [
   { src: "/assets/beyond-the-prompt-front-mockup.png", alt: "Beyond the Prompt front cover shown as a book mockup", label: "Front cover", width: 1254, height: 1254 },
-  { src: "/assets/beyond-the-prompt-full-cover.png", alt: "Beyond the Prompt complete cover artwork with back, spine, and front", label: "Full cover", width: 1536, height: 1024 },
-  { src: "/assets/beyond-the-prompt-back-mockup.png", alt: "Beyond the Prompt back cover shown as a book mockup", label: "Back cover", width: 1254, height: 1254 },
+  { src: "/assets/beyond-the-prompt-full-cover-no-isbn.png", alt: "Beyond the Prompt complete cover artwork with back, spine, and front", label: "Full cover", width: 1536, height: 1024 },
+  { src: "/assets/beyond-the-prompt-back-mockup-no-isbn.png", alt: "Beyond the Prompt back cover shown as a book mockup", label: "Back cover", width: 1254, height: 1254 },
 ] as const;
 
 export default function BeyondGallery() {

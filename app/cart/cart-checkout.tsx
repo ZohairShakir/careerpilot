@@ -3,24 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { analyticsContext, track } from "../analytics";
 import { useOffer } from "../offer-provider";
-
-type RazorpayInstance = { open(): void; on(name: string, callback: (response: { error?: { description?: string; metadata?: { order_id?: string; payment_id?: string } } }) => void): void };
-declare global { interface Window { Razorpay?: new (options: Record<string, unknown>) => RazorpayInstance } }
-
-let checkoutScriptPromise: Promise<void> | null = null;
-function loadCheckout() {
-  if (window.Razorpay) return Promise.resolve();
-  if (checkoutScriptPromise) return checkoutScriptPromise;
-  checkoutScriptPromise = new Promise<void>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => { checkoutScriptPromise = null; script.remove(); reject(new Error("Could not load secure checkout")); };
-    document.head.appendChild(script);
-  });
-  return checkoutScriptPromise;
-}
+import { loadRazorpayCheckout } from "../razorpay-client";
 
 export default function CartCheckout({ placement, source, plannerSlugs = [], totalPrice }: { placement?: string; source?: "job_fit_offer"; plannerSlugs?: string[]; totalPrice?: number }) {
   const { offer, refresh } = useOffer();
@@ -30,7 +13,7 @@ export default function CartCheckout({ placement, source, plannerSlugs = [], tot
   const checkoutPrice = quotedPrice ?? totalPrice ?? offer.currentPrice;
   const savings = Math.max(0, offer.regularPrice - checkoutPrice);
 
-  useEffect(() => { track("checkout_opened", { placement: placement || "cart", value: offer.currentPrice }); void loadCheckout().catch(() => undefined); }, [placement, offer.currentPrice]);
+  useEffect(() => { track("checkout_opened", { placement: placement || "cart", value: offer.currentPrice }); void loadRazorpayCheckout().catch(() => undefined); }, [placement, offer.currentPrice]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,7 +22,7 @@ export default function CartCheckout({ placement, source, plannerSlugs = [], tot
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
     const context = analyticsContext();
-    const checkoutReady = loadCheckout();
+    const checkoutReady = loadRazorpayCheckout();
     try {
       const response = await fetch("/api/razorpay/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, plannerSlugs, ...context }) });
       const order = await response.json();

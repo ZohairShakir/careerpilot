@@ -3,7 +3,7 @@ import { getPlanner } from "./planners";
 import { GIFT_UNLOCK_PRICE } from "./cart-state";
 
 export type CheckoutItem = {
-  kind: "bundle" | "planner" | "gift";
+  kind: "bundle" | "book" | "planner" | "gift";
   slug?: string;
   title: string;
   price: number;

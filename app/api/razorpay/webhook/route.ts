@@ -5,6 +5,7 @@ import { offerRpc } from "../../../../lib/launch-offer";
 import { deliverVerifiedPurchase } from "../../../../lib/purchase-delivery";
 import { sendPurchaseWelcome } from "../../../../lib/purchase-welcome";
 import { supabaseRequest } from "../../../../lib/supabase";
+import { capturedBookPayment, recordBookCapture } from "../../../../lib/book-checkout";
 
 export const maxDuration = 15;
 
@@ -17,7 +18,16 @@ export async function POST(request: Request) {
     if (["payment.captured","order.paid"].includes(webhook.event)) {
       if (!entity?.id || !entity.order_id) return NextResponse.json({ error:"Missing payment details" }, { status:400 });
       const payment = await capturedPayment(entity.id,entity.order_id);
-      if (!payment) return NextResponse.json({ error:"Payment capture is not confirmed" }, { status:409 });
+      if (!payment) {
+        const bookPayment = await capturedBookPayment(entity.id, entity.order_id);
+        if (!bookPayment) return NextResponse.json({ error:"Payment capture is not confirmed" }, { status:409 });
+        await recordBookCapture(bookPayment);
+        after(async () => {
+          try { await deliverVerifiedPurchase({ ...bookPayment, priceTier: "legacy", requestUrl: request.url }); }
+          catch (error) { console.error("Book delivery email is pending", error instanceof Error ? error.message : error); }
+        });
+        return new NextResponse(null, { status: 200 });
+      }
       // Commit before acknowledging. DB failures return 503 for gateway retries.
       await offerRpc("record_launch_capture", { p_reservation_id:payment.reservationId,p_order_id:payment.orderId,p_payment_id:entity.id,p_amount:payment.amount,p_email:payment.email,
         p_event_id:request.headers.get("x-razorpay-event-id") || webhook.id || crypto.createHash("sha256").update(rawBody).digest("hex"),p_event_type:webhook.event,p_payload:webhook });

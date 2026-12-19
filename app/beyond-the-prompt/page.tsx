@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Beyond the Prompt | Generative AI Guide",
   description: "Explore Beyond the Prompt, CareerPilot's practical guide to understanding, using, and building with Generative AI. Book ₹299; Gen AI bundle ₹399.",
   alternates: { canonical: "/beyond-the-prompt" },
-  openGraph: { title: "Beyond the Prompt | CareerPilot", description: "A practical guide to understanding, using, and building with Generative AI.", images: [{ url: "/assets/beyond-the-prompt-full-cover.png", width: 1536, height: 1024, alt: "Beyond the Prompt full cover" }] },
+  openGraph: { title: "Beyond the Prompt | CareerPilot", description: "A practical guide to understanding, using, and building with Generative AI.", images: [{ url: "/assets/beyond-the-prompt-full-cover-no-isbn.png", width: 1536, height: 1024, alt: "Beyond the Prompt full cover" }] },
 };
 
 const topics = [
@@ -41,7 +41,7 @@ export default function BeyondThePromptPage() {
     </div></section>
 
     <section className="beyond-story shell" aria-labelledby="beyond-story-title">
-      <div className="beyond-story-art"><img src="/assets/beyond-the-prompt-full-cover.png" alt="Full Beyond the Prompt cover, showing the back, spine, and front" /></div>
+      <div className="beyond-story-art"><img src="/assets/beyond-the-prompt-full-cover-no-isbn.png" alt="Full Beyond the Prompt cover, showing the back, spine, and front" /></div>
       <div className="beyond-story-copy"><span>INSIDE THE GUIDE</span><h2 id="beyond-story-title">Understand.<br />Use. <em>Build.</em></h2><p>The cover lays out the journey: get to grips with the fundamentals, improve your prompt workflows, explore RAG and agents, then bring those ideas into real projects.</p><ul><li>Generative AI fundamentals</li><li>Prompt engineering and practical workflows</li><li>RAG, agents, and integrations</li><li>Projects and responsible AI use</li></ul></div>
     </section>
 

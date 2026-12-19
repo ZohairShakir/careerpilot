@@ -16,8 +16,17 @@ const jobGallery: ProductImage[] = [
 ];
 const genGallery: ProductImage[] = [
   { src: "/assets/beyond-the-prompt-front-mockup.png", alt: "Beyond the Prompt front cover book mockup", label: "Front cover" },
-  { src: "/assets/beyond-the-prompt-full-cover.png", alt: "Beyond the Prompt complete cover artwork", label: "Full cover" },
-  { src: "/assets/beyond-the-prompt-back-mockup.png", alt: "Beyond the Prompt back cover book mockup", label: "Back cover" },
+  { src: "/assets/beyond-the-prompt-full-cover-no-isbn.png", alt: "Beyond the Prompt complete cover artwork", label: "Full cover" },
+  { src: "/assets/beyond-the-prompt-back-mockup-no-isbn.png", alt: "Beyond the Prompt back cover book mockup", label: "Back cover" },
+];
+const genBookGallery: ProductImage[] = [
+  genGallery[0],
+  { src: "/assets/samples/beyond-the-prompt-contents.png", alt: "Beyond the Prompt table of contents", label: "Contents" },
+  { src: "/assets/samples/beyond-the-prompt-prompting.png", alt: "Chapter 4 on prompt engineering", label: "Prompting" },
+  { src: "/assets/samples/beyond-the-prompt-rag.png", alt: "Chapter 8 on retrieval-augmented generation", label: "RAG" },
+  { src: "/assets/samples/beyond-the-prompt-project.png", alt: "Project 1: prompt engineering playground", label: "Project" },
+  genGallery[1],
+  genGallery[2],
 ];
 
 export const products: Record<ProductKey, Product> = {
@@ -51,11 +60,11 @@ export const products: Record<ProductKey, Product> = {
   },
   genBook: {
     key: "genBook", href: "/books/beyond-the-prompt", kind: "book", eyebrow: "CAREERPILOT DIGITAL BOOK", title: "Beyond the Prompt",
-    description: "A practical guide to understanding, using, and building with Generative AI, from core ideas to real-world projects.",
-    price: 299, status: "preview", image: genGallery[0].src, gallery: genGallery,
-    chips: ["Generative AI", "LLMs · RAG · Agents", "Practical projects"],
-    includes: ["Beyond the Prompt digital PDF", "Fundamentals, workflows, and projects"],
-    details: [["Tell me more", "Beyond the Prompt goes past isolated questions to help you understand how Generative AI works and how to use it well."], ["What is inside", "The guide covers LLMs, prompt workflows, RAG, agents, integrations, hands-on projects, and responsible use."], ["Book or bundle", "Choose the digital book for ₹299, or explore the ₹399 Gen AI bundle when its additional resources are ready."], ["Digital delivery", "The digital PDF will be available when the final file and delivery flow are ready."]],
+    description: "A 212-page guide to understanding, using, and building with Generative AI, with 13 chapters and seven practical projects.",
+    price: 299, status: "available", image: genGallery[0].src, gallery: genBookGallery,
+    chips: ["212-page PDF", "13 chapters", "7 practical projects"],
+    includes: ["212-page Beyond the Prompt digital PDF", "AI fundamentals, prompting, workflows, APIs, RAG and agents", "Seven practical projects and suggested solutions", "Reliability, privacy, security and responsible AI"],
+    details: [["Tell me more", "Beyond the Prompt starts with plain-language foundations, then moves through everyday workflows to building and checking useful AI systems."], ["What is inside", "The book has 13 chapters across five parts, seven Python-based projects, review questions, exercises, suggested solutions, a glossary and references."], ["Book or bundle", "Get the complete digital book for ₹299 now, or explore the ₹399 Gen AI bundle. Additional bundle files are still being prepared."], ["Digital delivery", "After verified payment, download the PDF immediately. A secure backup link is sent to your email and expires after seven days."]],
     related: "genBundle", storyTitle: "Go beyond asking better questions.", story: "Learn the ideas behind the tools, apply them to practical workflows, and explore what you can build next.",
   },
 };

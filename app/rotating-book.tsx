@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-export function RotatingBook() {
+export function RotatingBook({ variant = "job" }: { variant?: "job" | "gen" }) {
   const bookRef = useRef<HTMLDivElement>(null);
-  const angleRef = useRef(12);
+  const angleRef = useRef(variant === "gen" ? -12 : 12);
   const pointerRef = useRef<{ id: number; x: number } | null>(null);
 
   useEffect(() => {
@@ -28,9 +28,9 @@ export function RotatingBook() {
 
   return (
     <div
-      className="brand-book-stage"
+      className={`brand-book-stage brand-book-stage--${variant}`}
       role="group"
-      aria-label="Rotating CareerPilot Blueprint book. Drag left or right to turn it, or use the arrow keys."
+      aria-label={`Rotating ${variant === "gen" ? "Beyond the Prompt" : "AI Job Search Blueprint"} book. Drag left or right to turn it, or use the arrow keys.`}
       tabIndex={0}
       onPointerDown={(event) => {
         if (event.button !== 0 || pointerRef.current) return;
@@ -70,7 +70,7 @@ export function RotatingBook() {
     >
       <span className="brand-book-floor-shadow" aria-hidden="true" />
       <div className="brand-book" ref={bookRef} aria-hidden="true">
-        <div className="brand-book-face brand-book-front"><Image src="/assets/book-cover.jpeg" alt="" width={1054} height={1492} sizes="(max-width: 700px) 270px, 380px" quality={90} priority /></div>
+        <div className="brand-book-face brand-book-front"><Image src={variant === "gen" ? "/assets/beyond-the-prompt-3d-front.png" : "/assets/book-cover.jpeg"} alt="" width={variant === "gen" ? 573 : 1054} height={variant === "gen" ? 903 : 1492} sizes="(max-width: 700px) 150px, 280px" quality={90} priority /></div>
         <div className="brand-book-face brand-book-back" />
         <div className="brand-book-face brand-book-spine" />
         <div className="brand-book-face brand-book-pages" />

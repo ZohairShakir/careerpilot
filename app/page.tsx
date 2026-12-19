@@ -29,20 +29,27 @@ export default function Home() {
       <div className="brand-hero-shade" aria-hidden="true" />
       <ResourceHeader variant="overlay" />
       <div className="brand-hero-content">
-        <h1 id="brand-hero-title" className="brand-visually-hidden">The CareerPilot AI Job Search Blueprint</h1>
-        <RotatingBook />
-        <Link className="brand-hero-cta" href="/bundles/job-search">Explore the bundle <span aria-hidden="true">↗</span></Link>
+        <h1 id="brand-hero-title" className="brand-visually-hidden">CareerPilot books for job search and Generative AI</h1>
+        <div className="brand-hero-books">
+          <div className="brand-hero-book"><RotatingBook variant="job" /><p className="brand-hero-book-name">AI Job Search Blueprint</p><Link className="brand-hero-cta" href="/books/ai-job-search-blueprint">Explore book · ₹100 <span aria-hidden="true">↗</span></Link></div>
+          <div className="brand-hero-book"><RotatingBook variant="gen" /><p className="brand-hero-book-name">Beyond the Prompt</p><Link className="brand-hero-cta" href="/books/beyond-the-prompt">Get the book · ₹299 <span aria-hidden="true">↗</span></Link></div>
+        </div>
       </div>
     </section>
 
-    <section className="brand-intro brand-section" aria-labelledby="intro-title">
-      <div className="brand-intro-copy">
-        <p className="brand-index">01 / THE BUNDLE</p>
-        <h2 id="intro-title">One application.<br /><em>Start to finish.</em></h2>
-        <p>The ₹149 CareerPilot bundle brings the search into one place: decide which roles to target, tailor your résumé, send a stronger application, and keep track of what happens next.</p>
-        <Link className="brand-inline-link" href="/bundles/job-search">See the bundle <span aria-hidden="true">↗</span></Link>
+    <section className="brand-books brand-section" id="careerpilot-books" aria-labelledby="brand-books-title">
+      <p className="brand-index">01 / THE BOOKS</p>
+      <h2 id="brand-books-title">Two books. <em>More ways forward.</em></h2>
+      <div className="brand-books-grid">
+        <article className="brand-book-feature">
+          <div className="brand-book-feature-art brand-book-feature-art--orange"><Image src="/assets/ai-job-search-blueprint-orange.webp" alt="CareerPilot AI Job Search Blueprint cover" width={1254} height={1254} sizes="(max-width: 700px) 90vw, 30vw" /></div>
+          <div className="brand-book-feature-copy"><span>JOB SEARCH</span><h3>AI Job Search<br />Blueprint</h3><p>67 pages and 50 prompts to help you choose roles, strengthen your résumé, and prepare for interviews.</p><Link href="/books/ai-job-search-blueprint">Explore book · ₹100 <span aria-hidden="true">↗</span></Link><Link href="/bundles/job-search">See bundle · ₹149 <span aria-hidden="true">↗</span></Link></div>
+        </article>
+        <article className="brand-book-feature">
+          <div className="brand-book-feature-art"><Image src="/assets/beyond-the-prompt-front-mockup.png" alt="Beyond the Prompt Generative AI book cover" width={1254} height={1254} sizes="(max-width: 700px) 90vw, 30vw" /></div>
+          <div className="brand-book-feature-copy"><span>GENERATIVE AI</span><h3>Beyond the<br />Prompt</h3><p>212 pages, 13 chapters, and seven projects to help you understand, use, and build with AI.</p><Link href="/books/beyond-the-prompt">Get the book · ₹299 <span aria-hidden="true">↗</span></Link><Link href="/bundle/gen-ai">See bundle · ₹399 <span aria-hidden="true">↗</span></Link></div>
+        </article>
       </div>
-      <div className="brand-intro-art"><Image src="/assets/ai-job-search-blueprint-orange.webp" alt="The AI Job Search Blueprint cover from the CareerPilot bundle" width={1254} height={1254} sizes="(max-width: 800px) 100vw, 48vw" /></div>
     </section>
 
     <section className="brand-contents brand-section" aria-labelledby="contents-title">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PurchaseButton from "./purchase-button";
+import BookPurchase from "./book-purchase";
 import ProductGallery from "./product-gallery";
 import RoadmapUpgrade from "./bundle/roadmap-upgrade";
 import { ResourceFooter, ResourceHeader } from "./site-chrome";
@@ -15,9 +16,9 @@ const customerNotes = [
 export default function ProductExperience({ productKey }: { productKey: ProductKey }) {
   const product = products[productKey];
   const related = products[product.related];
-  const rating = productKey === "genBundle" ? "4.5" : productKey === "jobBundle" ? "4.3" : null;
+  const rating = productKey === "genBundle" || productKey === "genBook" ? "4.5" : productKey === "jobBundle" ? "4.3" : null;
   const recommendations = (Object.keys(products) as ProductKey[]).filter((key) => key !== productKey).map((key) => products[key]);
-  return <><ResourceHeader /><main className="cp-product-page">
+  return <><div className="cp-product-frame"><ResourceHeader /><main className="cp-product-page">
     <div className="cp-product-shell">
       <section className="cp-product-card" aria-labelledby="cp-product-title">
         {rating ? <div className="cp-product-rating" aria-label={`${rating} out of 5 stars`}><span className={`cp-product-rating-stars cp-product-rating-stars--${productKey}`} aria-hidden="true">★★★★★</span><strong>{rating}/5</strong></div> : null}
@@ -25,7 +26,7 @@ export default function ProductExperience({ productKey }: { productKey: ProductK
         <ProductGallery images={product.gallery} title={product.title} />
         <div className="cp-product-purchase" id="cp-purchase"><p className="cp-product-choice-label">Choose your {product.kind === "book" ? "option" : "format"}:</p><div className="cp-product-options"><Link href={product.kind === "book" ? product.href : related.href} aria-current={product.kind === "book" ? "page" : undefined}><span>Digital book</span><strong>₹{product.kind === "book" ? product.price : related.price}</strong></Link><Link href={product.kind === "bundle" ? product.href : related.href} aria-current={product.kind === "bundle" ? "page" : undefined}><span>Complete bundle</span><strong>₹{product.kind === "bundle" ? product.price : related.price}</strong></Link></div>
           <div className="cp-product-price"><strong>₹{product.price}</strong><span>One-time digital purchase</span></div>
-          {product.status === "available" ? <PurchaseButton className="cp-product-buy" label="Get instant access" placement={`${product.key}_product`} /> : <div className="cp-product-unavailable"><button type="button" disabled>Digital checkout coming soon</button><p>{product.key === "jobBook" ? "The book is available now inside the Job Search Bundle." : "We’ll open checkout when the final digital files are ready."}</p></div>}
+          {productKey === "genBook" ? <BookPurchase /> : product.status === "available" ? <PurchaseButton className="cp-product-buy" label="Get instant access" placement={`${product.key}_product`} /> : <div className="cp-product-unavailable"><button type="button" disabled>Digital checkout coming soon</button><p>{product.key === "jobBook" ? "The book is available now inside the Job Search Bundle." : "We’ll open checkout when the final digital files are ready."}</p></div>}
           <div className="cp-product-details">{product.details.map(([title, detail]) => <details key={title}><summary>{title}<span aria-hidden="true">+</span></summary><p>{detail}</p></details>)}</div>
         </div>
       </section>
@@ -39,7 +40,7 @@ export default function ProductExperience({ productKey }: { productKey: ProductK
 
     <section className="cp-recommendations cp-product-shell" aria-labelledby="cp-recommendations-title"><h2 id="cp-recommendations-title">Explore more from CareerPilot</h2><div className="cp-recommendation-grid">{recommendations.map((item) => <Link key={item.key} href={item.href}><span className="cp-recommendation-art"><Image src={item.image} alt="" fill sizes="(max-width: 700px) 68vw, 30vw" /></span><strong>{item.title}</strong><small>₹{item.price} · {item.kind === "book" ? "Digital book" : "Digital bundle"}</small><em>View product →</em></Link>)}</div></section>
 
-    <section className="cp-product-reviews cp-product-shell" aria-labelledby="cp-reviews-title"><div className="cp-reviews-heading"><h2 id="cp-reviews-title">What CareerPilot customers say.</h2><p>Notes about using our job-search resources. These are CareerPilot customer comments, not reviews of unreleased products.</p></div><div className="cp-review-list">{customerNotes.map(([name, note]) => <blockquote key={name}><span aria-hidden="true">★★★★★</span><p>“{note}”</p><cite>{name} · Customer feedback</cite></blockquote>)}</div></section>
+    {productKey === "jobBundle" || productKey === "jobBook" ? <section className="cp-product-reviews cp-product-shell" aria-labelledby="cp-reviews-title"><div className="cp-reviews-heading"><h2 id="cp-reviews-title">What CareerPilot customers say.</h2><p>Notes about using our job-search resources.</p></div><div className="cp-review-list">{customerNotes.map(([name, note]) => <blockquote key={name}><span aria-hidden="true">★★★★★</span><p>“{note}”</p><cite>{name} · Customer feedback</cite></blockquote>)}</div></section> : null}
     {productKey === "jobBundle" ? <div className="cp-roadmap"><RoadmapUpgrade /></div> : null}
-  </main><ResourceFooter /></>;
+  </main></div><ResourceFooter /></>;
 }

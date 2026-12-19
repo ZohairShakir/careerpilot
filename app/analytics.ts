@@ -13,6 +13,7 @@ export type FunnelEvent =
   | "payment_failed"
   | "payment_captured"
   | "bundle_downloaded"
+  | "product_downloaded"
   | "job_fit_viewed"
   | "job_fit_started"
   | "resume_uploaded"
@@ -81,6 +82,7 @@ export function analyticsContext() {
 
 export function track(event: FunnelEvent, metadata: Record<string, string | number | boolean> = {}) {
   const isRoadmap = metadata.product === "personalised_roadmap";
+  const isBook = metadata.product === "beyond_the_prompt";
   if (event === "page_view") {
     pixel("PageView");
     if (location.pathname === "/") pixel("ViewContent", Number(metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE));
@@ -99,7 +101,7 @@ export function track(event: FunnelEvent, metadata: Record<string, string | numb
     currency: "INR",
     value: metadata.value ?? (event === "payment_captured" || event === "checkout_details_submitted" ? OFFER_CONFIG.POST_LAUNCH_PRICE : undefined),
     transaction_id: metadata.paymentId,
-    items: [{ item_id: isRoadmap ? "personalised-career-roadmap" : "career-pilot-bundle", item_name: isRoadmap ? "Personalised Career Roadmap" : "Career Pilot AI Job Search Bundle", price: metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE, quantity: 1 }],
+    items: [{ item_id: isRoadmap ? "personalised-career-roadmap" : isBook ? "beyond-the-prompt" : "career-pilot-bundle", item_name: isRoadmap ? "Personalised Career Roadmap" : isBook ? "Beyond the Prompt" : "Career Pilot AI Job Search Bundle", price: metadata.value ?? OFFER_CONFIG.POST_LAUNCH_PRICE, quantity: 1 }],
     ...metadata,
   });
 }
