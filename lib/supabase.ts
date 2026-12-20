@@ -46,6 +46,16 @@ export async function supabaseStorageRequest<T = unknown>(path: string, init: Re
   return await response.arrayBuffer() as T;
 }
 
+export async function supabaseStorageStream(path: string): Promise<ReadableStream<Uint8Array> | null> {
+  if (!baseUrl || !serviceKey) return null;
+  const response = await fetch(`${baseUrl}/storage/v1/${path}`, {
+    headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error(`Supabase storage request failed (${response.status})`);
+  return response.body;
+}
+
 export async function supabaseCount(path: string): Promise<number> {
   if (!baseUrl || !serviceKey) return 0;
   const response = await fetch(`${baseUrl}/rest/v1/${path}`, {

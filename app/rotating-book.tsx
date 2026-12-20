@@ -70,7 +70,7 @@ export function RotatingBook({ variant = "job" }: { variant?: "job" | "gen" }) {
     >
       <span className="brand-book-floor-shadow" aria-hidden="true" />
       <div className="brand-book" ref={bookRef} aria-hidden="true">
-        <div className="brand-book-face brand-book-front"><Image src={variant === "gen" ? "/assets/beyond-the-prompt-3d-front.png" : "/assets/book-cover.jpeg"} alt="" width={variant === "gen" ? 573 : 1054} height={variant === "gen" ? 903 : 1492} sizes="(max-width: 700px) 150px, 280px" quality={90} priority /></div>
+        <div className="brand-book-face brand-book-front"><Image src={variant === "gen" ? "/assets/beyond-the-prompt-3d-front.webp" : "/assets/book-cover.jpeg"} alt="" width={variant === "gen" ? 573 : 1054} height={variant === "gen" ? 903 : 1492} sizes="(max-width: 700px) 150px, 280px" unoptimized priority /></div>
         <div className="brand-book-face brand-book-back" />
         <div className="brand-book-face brand-book-spine" />
         <div className="brand-book-face brand-book-pages" />

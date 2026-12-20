@@ -20,7 +20,7 @@ const genGallery: ProductImage[] = [
   { src: "/assets/beyond-the-prompt-back-mockup-no-isbn.png", alt: "Beyond the Prompt back cover book mockup", label: "Back cover" },
 ];
 const genBookGallery: ProductImage[] = [
-  { src: "/assets/beyond-the-prompt-outcomes.png", alt: "Beyond the Prompt book with four learning outcomes: Gen AI fundamentals, workflows, RAG and agents, and hands-on projects", label: "Overview" },
+  { src: "/assets/beyond-the-prompt-outcomes.webp", alt: "Beyond the Prompt book with four learning outcomes: Gen AI fundamentals, workflows, RAG and agents, and hands-on projects", label: "Overview" },
   genGallery[0],
   { src: "/assets/samples/beyond-the-prompt-contents.png", alt: "Beyond the Prompt table of contents", label: "Contents" },
   { src: "/assets/samples/beyond-the-prompt-prompting.png", alt: "Chapter 4 on prompt engineering", label: "Prompting" },

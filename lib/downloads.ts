@@ -29,17 +29,19 @@ export function createDownloadToken(paymentId: string, product: ProductId, expir
 }
 
 export function readDownloadToken(token: string) {
-  const [payload, signature] = token.split(".");
-  if (!payload || !signature) return null;
-  const expected = crypto.createHmac("sha256", secret()).update(payload).digest("base64url");
-  const a = Buffer.from(expected);
-  const b = Buffer.from(signature);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
-  const data = JSON.parse(Buffer.from(payload, "base64url").toString()) as {
-    paymentId: string;
-    product: ProductId;
-    expiresAt: number;
-  };
-  if (!products[data.product] || Date.now() > data.expiresAt) return null;
-  return data;
+  try {
+    const [payload, signature, extra] = token.split(".");
+    if (extra || !payload || !signature) return null;
+    const expected = crypto.createHmac("sha256", secret()).update(payload).digest("base64url");
+    const a = Buffer.from(expected);
+    const b = Buffer.from(signature);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString()) as {
+      paymentId: string;
+      product: ProductId;
+      expiresAt: number;
+    };
+    if (!products[data.product] || Date.now() > data.expiresAt) return null;
+    return data;
+  } catch { return null; }
 }

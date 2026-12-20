@@ -1,6 +1,7 @@
 import { createDownloadToken, products, type ProductId } from "./downloads";
 import { bundleDownloadProducts, downloadProductsForItems, type CheckoutItem } from "./checkout-cart";
 import { offerRpc } from "./launch-offer";
+import { supabaseRequest } from "./supabase";
 import type { PriceTier } from "./offer-config";
 
 const DELIVERY_LINK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -49,7 +50,7 @@ function escapeHtml(value: string) {
 
 async function markFailed(paymentId: string, error: string) {
   try {
-    await offerRpc("fail_purchase_delivery", { p_payment_id: paymentId, p_error: error.slice(0, 500) });
+    await supabaseRequest("rpc/fail_purchase_delivery", { method: "POST", body: JSON.stringify({ p_payment_id: paymentId, p_error: error.slice(0, 500) }) });
   } catch (persistenceError) {
     console.error("Could not record failed purchase delivery", persistenceError instanceof Error ? persistenceError.message : persistenceError);
   }
@@ -111,7 +112,7 @@ export async function deliverVerifiedPurchase(purchase: VerifiedPurchase): Promi
     });
     const result = await response.json().catch(() => ({})) as { id?: string; message?: string; error?: { message?: string } };
     if (!response.ok || !result.id) throw new Error(result.message || result.error?.message || `Resend rejected delivery (${response.status})`);
-    await offerRpc("complete_purchase_delivery", { p_payment_id: purchase.paymentId, p_provider_message_id: result.id });
+    await supabaseRequest("rpc/complete_purchase_delivery", { method: "POST", body: JSON.stringify({ p_payment_id: purchase.paymentId, p_provider_message_id: result.id }) });
     return { status: "sent", messageId: result.id };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown email delivery error";
