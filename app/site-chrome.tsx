@@ -11,7 +11,7 @@ export function Brand() {
   return <Link className="wordmark" href="/" aria-label="CareerPilot home"><span className="mark" aria-hidden="true">✦</span>careerpilot</Link>;
 }
 
-export function ResourceHeader({ variant = "default" }: { variant?: "default" | "overlay" }) {
+export function ResourceHeader({ variant = "default", announcement = "job-search" }: { variant?: "default" | "overlay"; announcement?: "job-search" | "gen-ai" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"learn" | "shop" | null>(null);
   const [drawer, setDrawer] = useState<"search" | "cart" | null>(null);
@@ -78,12 +78,13 @@ export function ResourceHeader({ variant = "default" }: { variant?: "default" | 
     { title: "Free AI prompts", description: "Start with ten useful prompts", href: "/free-ai-job-search-prompts" },
   ].filter((item) => item.title.toLowerCase().includes(query.toLowerCase()) || item.description.toLowerCase().includes(query.toLowerCase()));
   const cartCount = cartHasBundle ? 1 + plannerSlugs.length : 0;
+  const announcementCopy = announcement === "gen-ai" ? "Beyond the Prompt · Gen AI book ₹299 · Both books ₹349" : `CareerPilot AI Job Search Bundle — ₹${offer.currentPrice} one-time`;
   return (
     <>
-      {variant === "default" ? <div className="announcement-bar" role="status" aria-label={`CareerPilot AI Job Search Bundle — ₹${offer.currentPrice} one-time`}>
+      {variant === "default" ? <div className="announcement-bar" role="status" aria-label={announcementCopy}>
         <div className="announcement-bar-track">
-          <span aria-hidden="true">✦</span><span className="announcement-bar-copy">CareerPilot AI Job Search Bundle — ₹{offer.currentPrice} one-time</span>
-          <span aria-hidden="true">✦</span><span className="announcement-bar-copy" aria-hidden="true">CareerPilot AI Job Search Bundle — ₹{offer.currentPrice} one-time</span>
+          <span aria-hidden="true">✦</span><span className="announcement-bar-copy">{announcementCopy}</span>
+          <span aria-hidden="true">✦</span><span className="announcement-bar-copy" aria-hidden="true">{announcementCopy}</span>
         </div>
       </div> : null}
       <header className={`nav shell resource-nav ${variant === "overlay" ? "resource-nav--overlay" : ""}`}>

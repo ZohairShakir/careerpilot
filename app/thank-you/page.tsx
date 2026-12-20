@@ -13,8 +13,9 @@ export const revalidate = 0;
 
 export default async function ThankYouPage() {
   const receipt = readPurchaseReceipt((await cookies()).get(RECEIPT_COOKIE)?.value);
-  if (!receipt) return <><ResourceHeader /><main className="shell thank-you-page"><h1>Your purchase downloads</h1><p>A recent verified purchase is required to access this page. If your download links expired, contact <a href="mailto:arkzlab@gmail.com">arkzlab@gmail.com</a> with your Razorpay payment ID.</p><Link className="text-link" href="/">Return to Career Pilot →</Link></main><ResourceFooter /></>;
+  if (!receipt) return <><ResourceHeader /><main className="shell thank-you-page"><h1>Your purchase downloads</h1><p>A recent verified purchase is required to access this page. If your download links expired, contact <a href="mailto:getcareerpilot@gmail.com">getcareerpilot@gmail.com</a> with your Razorpay payment ID.</p><Link className="text-link" href="/">Return to Career Pilot →</Link></main><ResourceFooter /></>;
   const downloadProducts = receipt.downloadProducts?.length ? receipt.downloadProducts : bundleDownloadProducts;
   const downloads = downloadProducts.map((key) => ({ label: products[key].downloadName, url: `/api/download?token=${encodeURIComponent(createDownloadToken(receipt.paymentId, key, receipt.expiresAt))}` }));
-  return <><ResourceHeader /><main className="thank-you-page"><PurchaseSuccess paymentId={receipt.paymentId} orderId={receipt.orderId} value={receipt.amount / 100} priceTier={receipt.priceTier || "legacy"} downloads={downloads} deliveryStatus={receipt.deliveryStatus} isBook={downloadProducts[0] === "beyondThePrompt"} /><Link className="thank-you-return" href="/">Return to Career Pilot →</Link></main><ResourceFooter /></>;
+  const isBook = downloadProducts[0] === "beyondThePrompt";
+  return <><ResourceHeader announcement={isBook ? "gen-ai" : "job-search"} /><main className="thank-you-page"><PurchaseSuccess paymentId={receipt.paymentId} orderId={receipt.orderId} value={receipt.amount / 100} priceTier={receipt.priceTier || "legacy"} downloads={downloads} deliveryStatus={receipt.deliveryStatus} isBook={isBook} isTwoBooks={isBook && downloadProducts.includes("blueprint")} /><Link className="thank-you-return" href="/">Return to Career Pilot →</Link></main><ResourceFooter /></>;
 }
