@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       console.error("Verified purchase email is pending", error instanceof Error ? error.message : error);
     }
     try {
-      await sendPurchaseWelcome({ paymentId, name: payment.name, email: payment.email });
+      await sendPurchaseWelcome({ paymentId, name: payment.name, email: payment.email, product: "job-search-bundle" });
     } catch (error) {
       console.error("Founder welcome email is pending", error instanceof Error ? error.message : error);
     }

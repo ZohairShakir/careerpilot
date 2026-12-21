@@ -57,7 +57,7 @@ export async function capturedBookPayment(paymentId: string, expectedOrderId?: s
   const order = await orderResponse.json() as { amount?: number; currency?: string; notes?: Record<string, string> };
   const offer = (Object.keys(bookOffers) as BookOffer[]).find((key) => bookOffers[key].productNote === order.notes?.product);
   if (!offer || order.amount !== bookOffers[offer].amount || payment.amount !== bookOffers[offer].amount || order.currency !== "INR") return null;
-  return { paymentId, orderId: payment.order_id, amount: bookOffers[offer].amount, name: order.notes?.name || null, email: order.notes?.email || payment.email || null, items: offer === "two-books" ? twoBookItems : beyondThePromptItems };
+  return { paymentId, orderId: payment.order_id, amount: bookOffers[offer].amount, name: order.notes?.name || null, email: order.notes?.email || payment.email || null, offer, items: offer === "two-books" ? twoBookItems : beyondThePromptItems };
 }
 
 export async function recordBookCapture(payment: NonNullable<Awaited<ReturnType<typeof capturedBookPayment>>>) {
