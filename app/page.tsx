@@ -47,7 +47,7 @@ export default function Home() {
         </article>
         <article className="brand-book-feature">
           <div className="brand-book-feature-art"><Image src="/assets/beyond-the-prompt-front-mockup.png" alt="Beyond the Prompt Generative AI book cover" width={1254} height={1254} sizes="(max-width: 700px) 90vw, 30vw" /></div>
-          <div className="brand-book-feature-copy"><span>GENERATIVE AI</span><h3>Beyond the<br />Prompt</h3><p>212 pages, 13 chapters, and seven projects to help you understand, use, and build with AI.</p><Link href="/books/beyond-the-prompt">Get the book · ₹299 <span aria-hidden="true">↗</span></Link><Link href="/bundle/gen-ai">See bundle · ₹399 <span aria-hidden="true">↗</span></Link></div>
+          <div className="brand-book-feature-copy"><span>GENERATIVE AI</span><h3>Beyond the<br />Prompt</h3><p>212 pages, 13 chapters, and seven projects to help you understand, use, and build with AI.</p><Link href="/books/beyond-the-prompt">Get the book · ₹299 <span aria-hidden="true">↗</span></Link><Link href="/books/beyond-the-prompt?offer=two-books">Get both books · ₹349 <span aria-hidden="true">↗</span></Link></div>
         </article>
       </div>
     </section>

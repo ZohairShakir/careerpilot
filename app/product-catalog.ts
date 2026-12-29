@@ -1,4 +1,4 @@
-export type ProductKey = "jobBundle" | "genBundle" | "jobBook" | "genBook";
+export type ProductKey = "jobBundle" | "jobBook" | "genBook";
 export type ProductImage = { src: string; alt: string; label: string };
 export type Product = {
   key: ProductKey; href: string; kind: "book" | "bundle"; eyebrow: string; title: string; description: string;
@@ -40,15 +40,6 @@ export const products: Record<ProductKey, Product> = {
     details: [["Tell me more", "The six files take you from choosing a target role to writing a tailored application, tracking it, and following up."], ["What is included", "You receive the Blueprint, Quick Start guide, 30-day plan, editable resume template, checklist, and tracker."], ["How delivery works", "After payment, download links appear on screen and are also sent to your email."], ["Refunds", "You can request a refund within seven days of purchase. See the refund policy for details."]],
     related: "jobBook", storyTitle: "Make every application more intentional.", story: "Use a real job description, identify the experience that matters, and turn one clear next step into a repeatable search routine.",
   },
-  genBundle: {
-    key: "genBundle", href: "/bundle/gen-ai", kind: "bundle", eyebrow: "CAREERPILOT GEN AI BUNDLE", title: "The Gen AI Bundle",
-    description: "Start with Beyond the Prompt, then go further with a connected set of Generative AI learning resources. Full bundle details are coming soon.",
-    price: 399, status: "preview", image: genGallery[0].src, gallery: genGallery,
-    chips: ["Generative AI", "Learn · Use · Build", "Digital resources"],
-    includes: ["Beyond the Prompt digital book", "Additional bundle resources to be announced"],
-    details: [["Tell me more", "The Gen AI bundle will bring the book together with additional practical learning files. We will list every file before checkout opens."], ["What the book covers", "Generative AI fundamentals, prompts and workflows, RAG, agents, projects, and responsible use."], ["Digital delivery", "The bundle will be delivered digitally when the final files are ready."]],
-    related: "genBook", storyTitle: "Understand the technology. Then put it to work.", story: "Build a useful foundation in Generative AI before exploring workflows, integrations, and real project ideas.",
-  },
   jobBook: {
     key: "jobBook", href: "/books/ai-job-search-blueprint", kind: "book", eyebrow: "CAREERPILOT DIGITAL BOOK", title: "The AI Job Search Blueprint",
     description: "A 67-page practical guide with 50 prompts to help you choose roles, improve your résumé, and prepare for interviews.",
@@ -66,6 +57,6 @@ export const products: Record<ProductKey, Product> = {
     chips: ["212-page PDF", "13 chapters", "7 practical projects"],
     includes: ["212-page Beyond the Prompt digital PDF", "AI fundamentals, prompting, workflows, APIs, RAG and agents", "Seven practical projects and suggested solutions", "Reliability, privacy, security and responsible AI"],
     details: [["Tell me more", "Beyond the Prompt starts with plain-language foundations, then moves through everyday workflows to building and checking useful AI systems."], ["What is inside", "The book has 13 chapters across five parts, seven Python-based projects, review questions, exercises, suggested solutions, a glossary and references."], ["Two-book offer", "Choose Beyond the Prompt for ₹299, or get it with The AI Job Search Blueprint for ₹349 total. Both books are delivered as separate PDFs after payment."], ["Digital delivery", "After verified payment, download your PDF or PDFs immediately. Secure backup links are sent to your email and expire after seven days."]],
-    related: "genBundle", storyTitle: "Go beyond asking better questions.", story: "Learn the ideas behind the tools, apply them to practical workflows, and explore what you can build next.",
+    related: "jobBundle", storyTitle: "Go beyond asking better questions.", story: "Learn the ideas behind the tools, apply them to practical workflows, and explore what you can build next.",
   },
 };

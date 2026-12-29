@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/bundle", destination: "/bundles/job-search", permanent: true },
       { source: "/beyond-the-prompt", destination: "/books/beyond-the-prompt", permanent: true },
+      { source: "/bundle/gen-ai", destination: "/books/beyond-the-prompt", permanent: true },
     ];
   },
   async headers() {

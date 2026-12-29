@@ -200,7 +200,7 @@ async function main() {
   assert.equal((await webhook("payment.captured", welcomePaymentId, welcomeOrder.orderId)).status, 200);
   assert.equal(emails.filter(item => item.to[0] === "welcome@example.test" && item.subject === "Your two CareerPilot books are ready").length, 1);
   assert.equal(emails.filter(item => item.to[0] === "welcome@example.test" && item.subject === "A personal thank you from CareerPilot").length, 1);
-  assert.match(buildPurchaseWelcome("Test Buyer", "gen-ai-bundle").text, /Gen AI collection/);
+  assert.match(buildPurchaseWelcome("Test Buyer", "gen-ai-book").text, /Beyond the Prompt/);
   assert.match(buildPurchaseWelcome("Test Buyer", "job-search-bundle").text, /Quick Start guide/);
   const failedOrderResponse = await createOrder(post("http://localhost/api/razorpay/book-order", { name: "Failed Buyer", email: "failed@example.test", offer: "solo" }));
   const failedOrder = await failedOrderResponse.json();

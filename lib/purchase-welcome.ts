@@ -1,7 +1,7 @@
 const RESEND_API = "https://api.resend.com/emails";
 const ROADMAP_URL = "https://www.careerpilot.store/bundles/job-search#personalised-roadmap";
 
-export type WelcomeProduct = "job-search-bundle" | "gen-ai-book" | "two-books" | "gen-ai-bundle";
+export type WelcomeProduct = "job-search-bundle" | "gen-ai-book" | "two-books";
 type WelcomePurchase = { paymentId: string; name: string | null; email: string | null; product: WelcomeProduct };
 
 function escapeHtml(value: string) {
@@ -30,12 +30,8 @@ export function buildPurchaseWelcome(name: string | null, product: WelcomeProduc
   ] : [
     `Hi ${firstName},`,
     "Thank you for choosing CareerPilot. It means a lot to us that you trusted us with a small part of your learning journey.",
-    product === "gen-ai-bundle"
-      ? "We built this Gen AI collection to help you understand the ideas, use the tools with confidence, and turn what you learn into something practical. We hope it gives you a clear place to start."
-      : "We wrote Beyond the Prompt to help you understand Generative AI, use it with confidence, and build something practical. We hope it gives you a clear place to start.",
-    product === "gen-ai-bundle"
-      ? "There is no need to do everything at once. Start with the book, choose one exercise that interests you, and build from there."
-      : "There is no need to do everything at once. Start with one chapter that interests you, try an idea, and build from there.",
+    "We wrote Beyond the Prompt to help you understand Generative AI, use it with confidence, and build something practical. We hope it gives you a clear place to start.",
+    "There is no need to do everything at once. Start with one chapter that interests you, try an idea, and build from there.",
     ...sharedEnding,
   ];
   const postscript = `P.S. If you would like a plan shaped around your own background and goals, our optional Personalised Career Roadmap could be a helpful next step. It is a separate ₹199 service, and you can explore it whenever you are ready: ${ROADMAP_URL}`;

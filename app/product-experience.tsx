@@ -17,9 +17,9 @@ const customerNotes = [
 export default function ProductExperience({ productKey }: { productKey: ProductKey }) {
   const product = products[productKey];
   const related = products[product.related];
-  const rating = productKey === "genBundle" || productKey === "genBook" ? "4.5" : productKey === "jobBundle" ? "4.3" : null;
+  const rating = productKey === "genBook" ? "4.5" : productKey === "jobBundle" ? "4.3" : null;
   const recommendations = (Object.keys(products) as ProductKey[]).filter((key) => key !== productKey).map((key) => products[key]);
-  return <><div className="cp-product-frame"><ResourceHeader announcement={productKey === "genBook" || productKey === "genBundle" ? "gen-ai" : "job-search"} /><main className="cp-product-page">
+  return <><div className="cp-product-frame"><ResourceHeader announcement={productKey === "genBook" ? "gen-ai" : "job-search"} /><main className="cp-product-page">
     <div className="cp-product-shell">
       <GenBookOfferProvider><section className="cp-product-card" aria-labelledby="cp-product-title">
         {rating ? <div className="cp-product-rating" aria-label={`${rating} out of 5 stars`}><span className={`cp-product-rating-stars cp-product-rating-stars--${productKey}`} aria-hidden="true">★★★★★</span><strong>{rating}/5</strong></div> : null}

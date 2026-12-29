@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
     { url: `${baseUrl}/bundles/job-search`, lastModified, changeFrequency: "monthly", priority: 0.95 },
-    { url: `${baseUrl}/bundle/gen-ai`, lastModified, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/books/ai-job-search-blueprint`, lastModified, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/books/beyond-the-prompt`, lastModified, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/planners`, lastModified, changeFrequency: "monthly", priority: 0.85 },
