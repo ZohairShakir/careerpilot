@@ -71,6 +71,5 @@ export default function BookTestimonials() {
     <div className="cp-reader-dots" aria-label="Choose a reader quote">
       {testimonials.map(({ name }, index) => <button key={name} type="button" aria-label={`Show ${name}'s quote`} aria-current={active === index ? "true" : undefined} onClick={() => show(index)} />)}
     </div>
-    <p className="cp-reader-portrait-note">Portraits are illustrative.</p>
   </section>;
 }
