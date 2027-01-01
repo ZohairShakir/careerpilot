@@ -2541,6 +2541,23 @@ h1 em,h2 em { font-weight:400; }
 .cp-product-buy,.cp-product-unavailable>button { width:100%; min-height:57px; border:0; border-radius:999px; background:var(--cp-blue); color:#fff; cursor:pointer; font-size:15px; font-weight:800; }
 .cp-product-buy:hover { background:#082587; }
 .cp-book-delivery-note { margin:11px 0 0; color:#61708e; font-size:12px; line-height:1.5; text-align:center; }
+.cp-reader-carousel { min-width:0; margin-top:25px; }
+.cp-reader-carousel h2 { margin:0 0 12px; color:var(--cp-blue); font-size:15px; font-weight:800; }
+.cp-reader-track { display:grid; grid-auto-flow:column; grid-auto-columns:84%; gap:10px; overflow-x:auto; padding:2px 16% 3px 1px; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.cp-reader-track::-webkit-scrollbar { display:none; }
+.cp-reader-track:focus-visible { outline:2px solid var(--cp-blue); outline-offset:3px; border-radius:12px; }
+.cp-reader-card { min-height:185px; display:flex; flex-direction:column; gap:15px; padding:16px; border:1px solid #d9e1f5; border-radius:15px; background:#f8faff; scroll-snap-align:start; }
+.cp-reader-byline { display:flex; align-items:center; gap:11px; }
+.cp-reader-byline img { width:54px; height:54px; flex:none; object-fit:cover; border:3px solid #fff; border-radius:50%; box-shadow:0 0 0 1px #d6dff2; }
+.cp-reader-byline div { min-width:0; display:grid; gap:3px; }
+.cp-reader-byline strong { color:#142a66; font-size:13px; line-height:1.2; }
+.cp-reader-byline span { color:#697693; font-size:11px; }
+.cp-reader-card blockquote { margin:0; color:#344666; font-size:14px; font-style:italic; line-height:1.55; }
+.cp-reader-dots { display:flex; align-items:center; justify-content:center; gap:9px; margin-top:13px; }
+.cp-reader-dots button { width:10px; height:10px; padding:0; border:0; border-radius:50%; background:#c8d0e1; cursor:pointer; transition:width .2s ease,background .2s ease; }
+.cp-reader-dots button[aria-current="true"] { width:25px; border-radius:999px; background:var(--cp-blue); }
+.cp-reader-dots button:focus-visible { outline:2px solid var(--cp-blue); outline-offset:3px; }
+.cp-reader-portrait-note { margin:8px 0 0; color:#76829a; font-size:10px; text-align:center; }
 .cp-book-sticky-bar { display:none; }
 .cp-book-checkout-overlay { position:fixed; inset:0; z-index:260; display:grid; place-items:center; overflow-y:auto; padding:24px; background:rgba(6,18,54,.68); backdrop-filter:blur(5px); }
 .cp-book-checkout { width:min(100%,460px); overflow:hidden; border:1px solid #d9e2fa; border-radius:22px; background:#fff; box-shadow:0 24px 80px rgba(3,13,47,.24); }
@@ -2650,6 +2667,7 @@ h1 em,h2 em { font-weight:400; }
   .cp-product-eyebrow { font-size:10px; }
   .cp-product-heading h1 { margin:8px 0 7px; font-size:clamp(39px,11vw,56px); }
   .cp-product-heading>p { font-size:13px; line-height:1.5; }
+  .cp-reader-card { min-height:200px; }
   .cp-product-chips { gap:5px; margin:14px 0 20px; }
   .cp-product-chips span { padding:6px 8px; font-size:9px; }
   .cp-gallery-main { aspect-ratio:1; border-radius:11px; }

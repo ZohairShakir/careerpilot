@@ -6,6 +6,7 @@ import Link from "next/link";
 import { track } from "./analytics";
 import { loadRazorpayCheckout } from "./razorpay-client";
 import { useGenBookOffer } from "./gen-book-offer";
+import BookTestimonials from "./book-testimonials";
 
 type PaymentResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 
@@ -89,9 +90,10 @@ export default function BookPurchase() {
       <button type="button" aria-pressed={selected === "solo"} disabled={loading || Boolean(pendingPayment)} onClick={() => setSelected("solo")}><span className="cp-book-option-art"><Image src="/assets/beyond-the-prompt-cutout-thumb.webp" alt="" width={54} height={54} unoptimized sizes="54px" /></span><span className="cp-book-option-copy"><span>Beyond the Prompt</span><strong>₹299</strong><small>Gen AI book</small></span></button>
       <button type="button" aria-pressed={selected === "two-books"} disabled={loading || Boolean(pendingPayment)} onClick={() => setSelected("two-books")}><span className="cp-book-option-art cp-book-option-art--pair"><Image src="/assets/beyond-the-prompt-cutout-thumb.webp" alt="" width={54} height={54} unoptimized sizes="54px" /><Image src="/assets/ai-job-search-blueprint-cutout-thumb.webp" alt="" width={54} height={54} unoptimized sizes="54px" /></span><span className="cp-book-option-copy"><span>Both books</span><strong>₹349</strong><small>+ AI Job Search Blueprint · Save ₹50</small></span></button>
     </div>
-    <div className="cp-product-price"><strong>₹{price}</strong><span>One-time digital purchase</span></div>
+    <div className="cp-product-price"><strong>₹{price}</strong></div>
     <button type="button" className="cp-product-buy" onClick={() => openCheckout("gen_book_page")}>Get {selected === "two-books" ? "both books" : "instant access"} — ₹{price}</button>
     <p className="cp-book-delivery-note">Secure payment · Immediate PDF {selected === "two-books" ? "downloads" : "download"} · Email backup</p>
+    <BookTestimonials />
     {!open ? <button type="button" className="cp-book-sticky-bar" onClick={() => openCheckout("gen_book_sticky_bar")} aria-label={`Get ${productName} for ₹${price}`}><span className="cp-book-sticky-product"><span className={`cp-book-sticky-art${selected === "two-books" ? " cp-book-sticky-art--pair" : ""}`}><Image src="/assets/beyond-the-prompt-cutout-thumb.webp" alt="" width={54} height={60} unoptimized sizes="54px" />{selected === "two-books" ? <Image src="/assets/ai-job-search-blueprint-cutout-thumb.webp" alt="" width={54} height={60} unoptimized sizes="54px" /> : null}</span><span className="cp-book-sticky-copy"><strong>{selected === "two-books" ? "Both CareerPilot books" : "Beyond the Prompt"}</strong><small>Digital PDF{selected === "two-books" ? "s" : ""}</small><em>₹{price}</em></span></span><span className="cp-book-sticky-cta" aria-hidden="true">Get it now</span></button> : null}
     {open ? <div className="cp-book-checkout-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !loading) setOpen(false); }}>
       <div className="cp-book-checkout" role="dialog" aria-modal="true" aria-labelledby="cp-book-checkout-title">
